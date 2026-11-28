@@ -35,7 +35,7 @@ dependencies.
 | **Glance** | With **Hover shows** set to **A glance**, resting the pointer on the closed notch grows it into a glance at what's live, with a control or two: the track with play, pause and skip; the Pomodoro or a named timer with pause and +1 min; a meeting about to start with Join; a download; the last notice. With nothing live, it shows the date, the battery, the weather, the next event and the Tray, each a click from its section. A click anywhere else on it, or a swipe down, opens the whole notch; a swipe up or moving away closes it. Whichever you choose, a notice has its buttons in the glance, and the notice stays while the pointer is on it; Review on a waiting tool call brings it up too. **Recent** keeps the last few notices worth keeping, in memory only; for a notification, that's the app's name and nothing it said. |
 | **Command field** | ⌃⌥K from anywhere, or **Type a command** at the foot of the open notch. Type `tea 4m` for a timer, `note Buy coffee` for a note, `remind Call Sam 5pm` for a reminder (the time comes out of the title, and a time that's passed means tomorrow), `cal dentist fri 3pm` for a calendar event (an hour long unless you type a length; the row shows what it read, and says so and adds nothing if it can't be sure of it), `dark`, `awake`, `mute`, `screenshot` or `sleep` for a toggle, `awake 2h` or `awake until 5pm` to keep the Mac awake for a while, `next`, `previous` or `pause` for the music, `vol 30` or `bright 60` for a level, `output AirPods` to switch outputs, `connect` or `disconnect` and a device's name, `join` for the next meeting with a link, `clear tray`, `clip` and some words to find what you've copied (Return copies it back), `settings tray` for a Settings page, a profile's name to switch to it, `run` and a shortcut's name to run it, `18% of 240`, `5 km to mi` or `1.5 gb to mb` for a sum or a conversion, `5pm pst in lahore` or `time in tokyo` for the time somewhere else, `2026-10-31` or `days until 25 dec` for a date, `#a894ff to rgb` for a color (Return copies the answer), `tr hola to english` to translate on the Mac. It also finds notes and Tray files by what's in their names and text, and opens a section by its name. With nothing typed, it lists what you use most, then one of each; it counts the command, never what you type. ↑ and ↓ pick a row, Return runs it, Escape clears what's typed and then leaves. |
 | **Music** | The player for Apple Music and Spotify, on the album art blurred and dimmed behind it (or a plain card with **Artwork tint** off): the cover, PLAYING or PAUSED after bars that move with the music, the title, the artist and album, a scrubber, previous, play and next, shuffle, repeat, favorite (Apple Music; Spotify doesn't let other apps like songs) and the output picker. Scroll over the cover to change the volume. **Show synced lyrics** puts the line being sung under the controls, and on the closed notch's second row if you want it there; it's off until you turn it on, as it sends each song's title, artist, album and length to [LRCLIB](https://lrclib.net). |
-| **Widgets** | Up to two widgets side by side, each a card with the panel's whole height: Calendar, Mirror, Shortcuts, Focus timer, Batteries, Quick toggles, Notes, Weather or World clock (up to four cities). Pick them in **Settings → Sections**; with none picked, the section is left out. |
+| **Widgets** | Up to two widgets side by side, each a card with the panel's whole height: Weather, World clock (up to four cities), Shortcuts, Focus timer, Batteries, Quick toggles or Notes. Weather and World clock to start; pick others in **Settings → Sections**, and with none picked, the section is left out. |
 | **Weather** | Current conditions and today's high and low from [Open-Meteo](https://open-meteo.com) (no account or key), for a city you search for in Settings or, if you allow it, where your Mac is. Temperatures follow the system's unit unless you pick Celsius or Fahrenheit. When rain is about to start, a heads-up appears in the closed notch, from Open-Meteo's 15-minute forecast where there is one. |
 | **Tray** | Drag files toward the notch and it opens with drop zones: **Keep in Tray**, **AirDrop**, **Compress** and **Copy to…**. Tray items have Quick Look thumbnails and their sizes, drag back out to any app, and survive relaunches. Click one and press Space to preview it in Quick Look, as in Finder; the arrow keys move between items. The right-click menu offers Quick Look, Open, Open With, Show in Finder, Copy, AirDrop, Share, Compress, Extract, Convert Image (PNG/JPEG/HEIC), Make Smaller, Copy to…, Move to… and Remove. Dropped images, links and text become files, and the strip under the tiles adds files from an Open panel or takes a drop. The buttons beside the camera AirDrop, share, compress or clear everything. New screenshots and screen recordings land in the Tray as macOS saves them, from whichever folder the Screenshot app uses. Those, and downloads sent here, leave after a week unless you **Pin** them from the right-click menu; **Settings → Tray → Tidying** makes that a day, or never. Their files stay where they are, anything you put in the Tray yourself stays until you remove it, and Clear leaves what's pinned. |
 | **Clipboard** | A section of its own, off until you click **Turn On** there or in **Settings → Tray → Clipboard**. It lists the last 50 things you copied as text, pinned first, then newest, under a search field: code shows in monospace, a lone hex color as its swatch and a lone link by its host. Copy, Pin and Remove are each row's buttons, shown as **Row actions** says, and the right-click menu adds Open Link for a link. Copies stay in memory until Dynotch quits, and only pins are saved, in a file only you can read. Files, images, anything an app marks as a password or as temporary, copies made in a password manager and Universal Clipboard are left out, and nothing leaves your Mac. If macOS is set to ask before every read or not to allow it, Dynotch stops reading and says so, with a button to Privacy & Security. On macOS 26 and later, the right-click menu has Translate To, and Summarize for a long clip, which run on the Mac and copy the answer. |
@@ -134,7 +134,7 @@ script put in the login keychain is moved across, permissions intact. Without an
 the app is signed ad hoc, which looks like a new app to macOS after every build.
 
 The app is signed with the hardened runtime, which keeps other processes from loading code
-into it. `Support/Dynotch.entitlements` lists what it may still reach: the camera, location,
+into it. `Support/Dynotch.entitlements` lists what it may still reach: location,
 calendars and Apple events.
 
 `./scripts/package.sh` builds and signs a release and puts `Dynotch-<version>.dmg` and a
@@ -253,8 +253,8 @@ code is only on its notice, and isn't kept for Recent.
 
 Dynotch runs all day, so it keeps quiet when nobody's looking. While the displays sleep, the
 screen is locked, the screen saver runs or another user has the Mac, nothing polls, and the notch
-closes and takes its views off the screen, which stops their animations, the Control section's sampling, the
-Mirror's camera and the live equalizer's audio tap. Timers still end on time, with their sound.
+closes and takes its views off the screen, which stops their animations, the Control section's sampling and the
+live equalizer's audio tap. Timers still end on time, with their sound.
 When you're back, whatever came due meanwhile runs once.
 
 On battery and in Low Power Mode, the polls run less often. Everything else (music, volume,
@@ -299,8 +299,7 @@ Each permission is requested the first time you use the feature that needs it.
 | Automation: Music, Spotify | Track info, artwork and playback controls |
 | Automation: System Events | The Dark Mode toggle |
 | Automation: iTerm2, Terminal, Ghostty | Going back to the right tab from a notice. Asked for the first time you click the button |
-| Calendar, Reminders | The Calendar section and widget, the reminders in Focus, and adding events and reminders from the command field |
-| Camera | The Mirror widget (it's only on while you're looking at it) |
+| Calendar, Reminders | The Calendar section, the reminders in Focus, and adding events and reminders from the command field |
 | Accessibility | Replace system HUD: handling the volume and brightness keys. Asked for when you turn it on |
 | System audio recording | Live equalizer: hearing what Music or Spotify plays. Nothing is recorded. Asked for when you turn it on |
 | Bluetooth | Battery levels of connected devices, and connecting or disconnecting paired ones |
@@ -359,7 +358,7 @@ Sources/Dynotch/
   OnDevice/   translating and summarizing on the Mac
   Tray/       tray store, file actions, tray UI and drop zones, screenshot watcher, Quick Look, clipboard history
   Capture/    the screenshot tool: freezing the displays, the overlay and editor, Core Graphics rendering, pinned captures, recording a region
-  Widgets/    mirror, focus timer, notes, system stats, batteries, quick toggles, shortcuts, weather
+  Widgets/    focus timer, notes, system stats, batteries, quick toggles, shortcuts, weather, world clock
   HUD/        volume (CoreAudio) and brightness monitors, media-key tap
   Notifications/  notification peeks: Notification Center reader, settings
   Activities/ microphone and camera, downloads, Focus
