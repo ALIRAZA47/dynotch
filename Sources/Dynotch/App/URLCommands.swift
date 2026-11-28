@@ -10,7 +10,8 @@ import SwiftUI
 ///                      &key=deploy                  its own notice, so another script's doesn't replace it
 ///                      &terminal=iTerm.app&session=…&tty=/dev/ttys003&folder=/a&bundle=…
 ///                                                   where a command ran, for a button back to it
-///     dynotch://open?tab=tray          home, tray, focus or stats
+///     dynotch://open?tab=tray          a section by name (stats is Control, home is Widgets);
+///                                      Live without one
 ///     dynotch://close
 ///     dynotch://timer/start            start, pause, toggle, reset or skip
 ///     dynotch://tray/add?path=/a/file&path=/another/file&show=1
