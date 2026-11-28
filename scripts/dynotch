@@ -5,7 +5,8 @@
 #   dynotch notify TEXT [--detail TEXT] [--symbol SF_SYMBOL] [--tint COLOR] [--seconds N]
 #                       [--button TITLE --url https://...] [--key NAME]
 #                       [--terminal NAME] [--session ID] [--tty PATH] [--folder PATH] [--bundle ID]
-#   dynotch open [home|tray|focus|stats|agents]
+#   dynotch open [SECTION]   live, music, tray, focus, agents, stats, clipboard, notes,
+#                            calendar or home; Live when none is named
 #   dynotch close
 #   dynotch timer [start|pause|toggle|reset|skip]
 #   dynotch tray [--show] FILE...
@@ -77,7 +78,7 @@ case "$command" in
         done
         send "notify?$query" ;;
     open)
-        send "open?tab=$(encode "${1:-home}")" ;;
+        if [ $# -gt 0 ]; then send "open?tab=$(encode "$1")"; else send "open"; fi ;;
     close)
         send "close" ;;
     timer)
