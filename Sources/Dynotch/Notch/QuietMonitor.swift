@@ -27,7 +27,7 @@ final class QuietMonitor: ObservableObject {
 
     func start() {
         isStarted = true
-        // A moment of the mic or a camera is no call: Siri, a dictated word, the Mirror winding down.
+        // A moment of the mic or a camera is no call: Siri, a dictated word, an app checking a camera.
         Publishers.CombineLatest(MicMonitor.shared.$micInUse, MicMonitor.shared.$cameraInUse)
             .map { $0 || $1 }
             .removeDuplicates()

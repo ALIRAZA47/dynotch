@@ -42,8 +42,6 @@ struct HomeWidgetView: View {
 
     var body: some View {
         switch widget {
-        case .calendar: CalendarWidget()
-        case .mirror: MirrorWidget()
         case .shortcuts: ShortcutsWidget()
         case .timer: PomodoroWidget()
         case .devices: DevicesWidget()

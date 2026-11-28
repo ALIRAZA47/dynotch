@@ -461,8 +461,8 @@ enum SnapshotRenderer {
             Scene(name: "97-open-focus-busy", phase: .open, tab: .focus, setUp: {
                 TimerStore.shared.start("pizza 12m")
             }, prepare: loadBusySamples),
-            Scene(name: "98-open-nook-shortcuts-calendar", phase: .open, tab: .home, prepare: {
-                (AppSettings.shared.homeWidgetA, AppSettings.shared.homeWidgetB) = (.shortcuts, .calendar)
+            Scene(name: "98-open-nook-shortcuts-weather", phase: .open, tab: .home, prepare: {
+                (AppSettings.shared.homeWidgetA, AppSettings.shared.homeWidgetB) = (.shortcuts, .weather)
                 AppSettings.shared.pinnedShortcuts = ["Morning routine", "Log a glass of water", "Focus playlist"]
             }),
             Scene(name: "99-open-focus-empty", phase: .open, tab: .focus, hasTimers: false, setUp: {
@@ -1328,13 +1328,6 @@ enum SnapshotRenderer {
                   setUp: { loadOrbitDay(busy: true, meetingNow: true) }),
             Scene(name: "o-calendar-7-tomorrow", phase: .open, tab: .calendar, setUp: { loadOrbitDay(tomorrowOnly: true) }),
 
-            // The compact cards the Widgets section stacks.
-            Scene(name: "o-calendar-8-widgets", phase: .open, tab: .home, setUp: both(both(day, running)) {
-                (AppSettings.shared.homeWidgetA, AppSettings.shared.homeWidgetB) = (.calendar, .timer)
-            }),
-            Scene(name: "o-calendar-8-widgets-light", phase: .open, tab: .home, theme: light, setUp: both(both(day, running)) {
-                (AppSettings.shared.homeWidgetA, AppSettings.shared.homeWidgetB) = (.calendar, .timer)
-            }),
             Scene(name: "o-notes-7-widget-light", phase: .open, tab: .home, theme: light, setUp: both(day) {
                 (AppSettings.shared.homeWidgetA, AppSettings.shared.homeWidgetB) = (.notes, .timer)
             }),
@@ -1457,8 +1450,8 @@ enum SnapshotRenderer {
 
     private static func widgetScenes() -> [Scene] {
         let stacks: [(name: String, first: HomeWidget, second: HomeWidget)] = [
-            ("notes", .notes, .mirror), ("shortcuts", .shortcuts, .mirror),
-            ("mirror", .mirror, .notes), ("toggles", .toggles, .mirror), ("clock", .clock, .mirror),
+            ("notes", .notes, .clock), ("shortcuts", .shortcuts, .clock),
+            ("toggles", .toggles, .clock), ("clock", .clock, .weather),
         ]
         return stacks.flatMap { stack in
             [nil, NotchTheme(material: .glass)].map { theme in
@@ -1600,7 +1593,7 @@ enum SnapshotRenderer {
             [
                 Scene(name: "size-\(label)-1-nook", phase: .open, tab: .home, openSize: size, prepare: loadCrowdedSamples),
                 Scene(name: "size-\(label)-2-nook-batteries", phase: .open, tab: .home, openSize: size, prepare: {
-                    (AppSettings.shared.homeWidgetA, AppSettings.shared.homeWidgetB) = (.devices, .calendar)
+                    (AppSettings.shared.homeWidgetA, AppSettings.shared.homeWidgetB) = (.devices, .weather)
                 }),
                 Scene(name: "size-\(label)-3-tray", phase: .open, tab: .tray, openSize: size),
                 Scene(name: "size-\(label)-4-tray-dropping", phase: .open, tab: .tray, draggingFiles: true, openSize: size),
@@ -1672,7 +1665,7 @@ enum SnapshotRenderer {
             Scene(name: "edge-no-cover-nook", phase: .open, tab: .home, setUp: noCover),
             Scene(name: "edge-notice-detail-only", phase: .glance, activity: .notice(detailOnly)),
             Scene(name: "edge-four-shortcuts-small", phase: .open, tab: .home, openSize: small, prepare: {
-                (AppSettings.shared.homeWidgetA, AppSettings.shared.homeWidgetB) = (.shortcuts, .mirror)
+                (AppSettings.shared.homeWidgetA, AppSettings.shared.homeWidgetB) = (.shortcuts, .clock)
                 AppSettings.shared.pinnedShortcuts = ["Morning routine", "Log a glass of water", "Focus playlist", "Start the day"]
             }),
             Scene(name: "edge-command-glass", phase: .open, theme: glass, command: ""),
@@ -1768,16 +1761,15 @@ enum SnapshotRenderer {
             Scene(name: "o-widgets-weather-clock-light", phase: .open, tab: .home, theme: light, setUp: pick(.weather, .clock)),
             Scene(name: "o-widgets-small", phase: .open, tab: .home, openSize: orbitSmall, setUp: pick(.weather, .clock)),
             Scene(name: "o-widgets-small-light", phase: .open, tab: .home, theme: light, openSize: orbitSmall,
-                  setUp: pick(.shortcuts, .mirror)),
-            Scene(name: "o-widgets-large", phase: .open, tab: .home, openSize: orbitLarge, setUp: pick(.calendar, .weather)),
+                  setUp: pick(.shortcuts, .clock)),
+            Scene(name: "o-widgets-large", phase: .open, tab: .home, openSize: orbitLarge, setUp: pick(.notes, .weather)),
             Scene(name: "o-widgets-large-light", phase: .open, tab: .home, theme: light, openSize: orbitLarge,
                   setUp: pick(.clock, .shortcuts)),
-            Scene(name: "o-widgets-shortcuts-mirror", phase: .open, tab: .home, setUp: pick(.shortcuts, .mirror)),
-            Scene(name: "o-widgets-shortcuts-mirror-light", phase: .open, tab: .home, theme: light, setUp: pick(.shortcuts, .mirror)),
-            Scene(name: "o-widgets-calendar-timer", phase: .open, tab: .home, setUp: pick(.calendar, .timer)),
+            Scene(name: "o-widgets-shortcuts-timer", phase: .open, tab: .home, setUp: pick(.shortcuts, .timer)),
+            Scene(name: "o-widgets-shortcuts-timer-light", phase: .open, tab: .home, theme: light, setUp: pick(.shortcuts, .timer)),
             Scene(name: "o-widgets-rain-light", phase: .open, tab: .home, theme: light, setUp: pick(.weather, .none, raining: true)),
             Scene(name: "o-widgets-one", phase: .open, tab: .home, setUp: pick(.clock, .none)),
-            Scene(name: "o-widgets-weather-setup", phase: .open, tab: .home, setUp: pick(.weather, .mirror, place: "")),
+            Scene(name: "o-widgets-weather-setup", phase: .open, tab: .home, setUp: pick(.weather, .clock, place: "")),
         ]
     }
 
@@ -1793,7 +1785,7 @@ enum SnapshotRenderer {
     /// A busy day, a long note and more Bluetooth devices than a card has room for.
     private static func loadCrowdedSamples() {
         loadBusySamples()
-        (AppSettings.shared.homeWidgetA, AppSettings.shared.homeWidgetB) = (.calendar, .devices)
+        (AppSettings.shared.homeWidgetA, AppSettings.shared.homeWidgetB) = (.notes, .devices)
         NotesStore.shared.loadSample([
             "Weekend\n- [x] Book the campsite\n- [ ] Pack the tent\n- [ ] Call Sam about the car\n- [ ] Buy firewood\n"
                 + "- [ ] Charge the lamps\n- [ ] Check the weather\nBring the good coffee",

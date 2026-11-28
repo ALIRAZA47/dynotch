@@ -68,7 +68,7 @@ enum NotchTab: String, CaseIterable, Identifiable {
     /// Claude Code's sessions. Only there while there are some.
     case agents
     case stats, clipboard, notes, calendar
-    /// The widgets picked in Settings: the calendar, weather, clocks, the mirror, shortcuts.
+    /// The widgets picked in Settings: weather, clocks, shortcuts and the like.
     case home
 
     var id: String { rawValue }
@@ -128,16 +128,16 @@ enum HoverShows: String, CaseIterable, Identifiable {
     }
 }
 
-/// Widgets that can sit next to the media player on the Nook tab.
+/// Widgets for the Widgets section. The calendar is a section of its own since 2.0, so it's no
+/// longer one of them, and the camera mirror is gone. A setting or profile that names either
+/// reads as unknown and falls back to the defaults, or is skipped.
 enum HomeWidget: String, CaseIterable, Identifiable {
-    case calendar, mirror, shortcuts, timer, devices, toggles, notes, weather, clock, none
+    case weather, clock, shortcuts, timer, devices, toggles, notes, none
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
-        case .calendar: "Calendar"
-        case .mirror: "Mirror"
         case .shortcuts: "Shortcuts"
         case .timer: "Focus timer"
         case .devices: "Batteries"
@@ -151,8 +151,6 @@ enum HomeWidget: String, CaseIterable, Identifiable {
 
     var symbol: String {
         switch self {
-        case .calendar: "calendar"
-        case .mirror: "person.crop.square"
         case .shortcuts: "square.stack.3d.up.fill"
         case .timer: "timer"
         case .devices: "battery.75percent"
@@ -487,10 +485,10 @@ final class AppSettings: ObservableObject {
 
     // MARK: Nook
 
-    @Published var homeWidgetA: HomeWidget = AppSettings.value("homeWidgetA", HomeWidget.calendar) {
+    @Published var homeWidgetA: HomeWidget = AppSettings.value("homeWidgetA", HomeWidget.weather) {
         didSet { save("homeWidgetA", homeWidgetA.rawValue) }
     }
-    @Published var homeWidgetB: HomeWidget = AppSettings.value("homeWidgetB", HomeWidget.mirror) {
+    @Published var homeWidgetB: HomeWidget = AppSettings.value("homeWidgetB", HomeWidget.clock) {
         didSet { save("homeWidgetB", homeWidgetB.rawValue) }
     }
     @Published var showTrayTab: Bool = AppSettings.value("showTrayTab", true) {

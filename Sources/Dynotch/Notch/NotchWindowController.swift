@@ -152,8 +152,8 @@ final class NotchWindowController {
         }
         let inside = isOnNotch(point)
         setInteractive(inside)
-        // It has found the glance, or the approval it was turned to has gone, so that can close as usual.
-        if awaitingPointer, viewModel.isGlancing, inside || !viewModel.noticeHasActions { awaitingPointer = false }
+        // It has found the glance, or what it was turned to has gone, so that can close as usual.
+        if awaitingPointer, viewModel.isGlancing, inside || !viewModel.glanceWaitsForPointer { awaitingPointer = false }
         if inside != isInside {
             isInside = inside
             inside ? pointerEntered() : pointerExited()

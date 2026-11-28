@@ -4,8 +4,6 @@
 <dict>
 	<!-- The hardened runtime (scripts/build.sh signs with it) blocks these unless they're declared.
 	     Each is asked for the first time its feature is used, as the usage strings in Info.plist say. -->
-	<key>com.apple.security.device.camera</key>
-	<true/>
 	<key>com.apple.security.personal-information.location</key>
 	<true/>
 	<key>com.apple.security.personal-information.calendars</key>
