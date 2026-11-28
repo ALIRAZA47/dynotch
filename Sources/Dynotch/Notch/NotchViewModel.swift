@@ -413,6 +413,11 @@ final class NotchViewModel: ObservableObject {
         Date.now.timeIntervalSince(clickedForGlance) > NSEvent.doubleClickInterval
     }
 
+    /// The glance was turned to for something the pointer has to reach: a notice's buttons, a tool
+    /// call, or the recent list from Live's Recent button. Until it gets there, or that goes, the
+    /// glance stays, however far the pointer was from it when the notch shrank.
+    var glanceWaitsForPointer: Bool { noticeHasActions || isShowingRecent }
+
     /// A notice with buttons is showing, or a tool call is waiting. Both are in the glance, so that's
     /// where a click goes.
     var noticeHasActions: Bool {

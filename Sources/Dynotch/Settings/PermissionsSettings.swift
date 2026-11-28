@@ -1,4 +1,3 @@
-import AVFoundation
 import Combine
 import CoreServices
 import SwiftUI
@@ -40,8 +39,7 @@ final class PermissionStatus: ObservableObject {
     ]
 
     private init() {
-        Publishers.Merge3(CalendarService.shared.objectWillChange, CameraService.shared.objectWillChange,
-                          DeviceBatteryMonitor.shared.objectWillChange)
+        Publishers.Merge(CalendarService.shared.objectWillChange, DeviceBatteryMonitor.shared.objectWillChange)
             .sink { [weak self] in self?.objectWillChange.send() }
             .store(in: &cancellables)
         Publishers.Merge3(NotificationMirror.shared.objectWillChange, MediaKeyTap.shared.objectWillChange,
@@ -64,7 +62,6 @@ final class PermissionStatus: ObservableObject {
 
     var privacy: [Item] {
         let calendar = CalendarService.shared
-        let camera = CameraService.shared
         let devices = DeviceBatteryMonitor.shared
         return [
             Item(title: "Calendar", purpose: "Upcoming events in Live and Calendar", symbol: "calendar", tint: .red,
@@ -73,9 +70,6 @@ final class PermissionStatus: ObservableObject {
             Item(title: "Reminders", purpose: "Your list in the Focus section", symbol: "checklist", tint: .orange,
                  state: state(calendar.reminderAccess == .fullAccess, undetermined: calendar.reminderAccess == .notDetermined),
                  action: calendar.requestReminderAccess),
-            Item(title: "Camera", purpose: "The Mirror widget", symbol: "camera.fill", tint: .teal,
-                 state: state(camera.status == .authorized, undetermined: camera.status == .notDetermined),
-                 action: camera.requestAccess),
             // macOS doesn't say whether Accessibility was refused or never asked for.
             Item(title: "Accessibility", purpose: "The volume and brightness keys, with the system HUD replaced",
                  symbol: "accessibility", tint: .indigo, state: MediaKeyTap.shared.hasAccess ? .granted : .notDetermined,

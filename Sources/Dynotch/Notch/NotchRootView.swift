@@ -57,7 +57,7 @@ struct NotchRootView: View {
             .clipShape(NotchShape(topRadius: metrics.topRadius, bottomRadius: metrics.bottomRadius))
             .overlay {
                 if let color = onAirColor {
-                    // A beat before it shows, so the Mirror's camera winding down as the notch closes doesn't flash it.
+                    // A beat before it shows, so a camera or mic that's only on for a moment doesn't flash it.
                     OnAirRing(color: color, metrics: metrics)
                         .transition(.asymmetric(insertion: .opacity.animation(.easeIn(duration: 0.3).delay(0.6)),
                                                 removal: .opacity.animation(.easeOut(duration: 0.2))))
