@@ -14,26 +14,28 @@ description: Where the notch shows up, and what it looks like without a camera b
 | Main display | Whichever display is main |
 | All displays | Every one of them |
 
+With more than one, each display has its own notch, and opening one closes the others. <Keys k="⌃⌥N" />, <Keys k="⌃⌥K" /> and the menu bar menu open the notch on the display the pointer is on.
+
 ## The virtual notch
 
-Displays without a camera notch get a virtual one that hangs from the top edge. It works the same as the real thing.
+Displays without a camera notch get a virtual one that hangs from the menu bar, or from the top edge while the menu bar is hidden. It works the same as the real thing, closed notch, Live, sections and all.
 
 <Shots min={320}>
-  <Shot name="25-virtual-notch-idle" eager alt="A virtual notch hanging from the menu bar of an external display." caption="Resting" />
-  <Shot name="26-virtual-notch-music" alt="A virtual notch showing album art and an equalizer." caption="With music playing" />
+  <Shot name="25-virtual-notch-idle-figure" eager alt="An empty virtual notch hanging from the menu bar of an external display." caption="Resting" />
+  <Shot name="26-virtual-notch-music-figure" alt="A virtual notch showing album art on the left and moving bars on the right." caption="With music playing" />
 </Shots>
 
 ## The line
 
-If you'd rather not cover anything, choose **Line** in <Path to="Settings → Appearance → Virtual notch" />. The closed notch rests as a faint line along the top edge, and grows into the full virtual notch while something's showing, when you hover and when it opens.
+If you'd rather not cover anything, choose **Line** in <Path to="Settings → Appearance → Virtual notch" />. The closed notch rests as a faint line along the top edge. Under the pointer it swells a little and brightens, and it grows into the full virtual notch while something's showing and when it opens.
 
 <Shots min={320}>
-  <Shot name="27-line-idle" alt="A faint grey line at the top edge of the screen." caption="Resting, it covers nothing" />
-  <Shot name="28-line-hover" alt="The line brighter under the pointer." caption="Under the pointer" />
-  <Shot name="29-line-music" alt="The line grown into a notch with album art and an equalizer." caption="With something to show" />
+  <Shot name="27-line-idle-figure" alt="A faint grey line at the top edge of the screen." caption="Resting, it covers nothing" />
+  <Shot name="28-line-hover-figure" alt="The line a little taller and brighter under the pointer." caption="Under the pointer" />
+  <Shot name="29-line-music-figure" alt="The line grown into a notch with album art and moving bars." caption="With something to show" />
 </Shots>
 
-Activities still expand it, so clamshell and external-display setups keep them. Turning them off in <Path to="Settings → Live Activities" /> keeps it flat most of the time, but a few notices still show: a timer ending, a screenshot landing in the Tray, the mic muting, rain, a new version, and whatever your scripts send.
+What counts as something to show follows <Path to="Settings → Appearance → Closed notch shows" />. With **Status dots**, anything with a dot grows it, and so does music playing. With **Icon and figure**, any live activity does. Either way, clamshell and external-display setups keep their activities. With **Nothing**, it stays flat apart from notices and the song's name on a track change. See [Live activities](/live-activities/#closed-notch-shows).
 
 ## Width
 

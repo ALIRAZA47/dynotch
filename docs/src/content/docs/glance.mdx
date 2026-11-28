@@ -1,33 +1,45 @@
 ---
 title: Glance
-description: Rest the pointer on the notch for what's live, with a control or two.
+description: A small look at what's live, with a control or two, and where notices keep their buttons.
 ---
 
-Resting the pointer on the closed notch grows it into a glance. It's enough to pause the music or check a timer without opening anything, and it goes away when you move off it.
+The glance is the closed notch grown a little: the live thing, with a control or two. It's enough to pause the music or check a timer without opening anything, and it goes away when you move off it.
 
-<Shot name="glance-1-music-crop" eager alt="The glance on a track, with the artwork, the title, a scrubber, and previous, pause and next buttons." />
+<Shot name="o-glance-music" eager alt="The glance on a track: the album art, Midnight City by M83, previous, pause and next buttons, and a scrubber at 1:21." />
+
+Resting the pointer on the notch opens the whole notch onto [Live](/live/), so you only get a glance first if you ask for one: set <Path to="Settings → General → Hover shows" /> to **A glance**. Whichever you pick, the glance still comes up for the things that are only there:
+
+- **A notice with buttons.** A click or the pointer on it brings up the glance, so a stray click can't join a call.
+- **A recording.** Its **Stop** is in the glance.
+- **A tool call waiting.** Resting the pointer on the closed notch or clicking it brings up the glance, whatever **Hover shows** says, and so does **Review** in Live or Agents. It's allowed or denied there.
+- **Recent.** Live's **Recent** button lists the last few notices in the glance.
 
 ## What it shows
 
-It follows the closed notch, with the controls that go with whatever's there.
+It goes by what's live, whatever **Closed notch shows** is set to, with the controls that go with it.
 
-| The closed notch shows | The glance shows |
+| What's live | The glance shows |
 |---|---|
-| Music, or a song's title | The track, with play, pause and skip |
-| The Pomodoro | The time left, with skip and pause |
-| A named timer | The time left, with +1 min and pause |
+| Music, or a song's name | The track, with previous, play or pause, next and a scrubber |
+| The Pomodoro | The phase, the session, the time left, with skip and pause |
+| A named timer | The time left and when it ends, with **+1 min** and pause |
 | The stopwatch | The time so far, with reset and pause |
 | A download | Its name and progress |
+| A script's progress | Its name, what it says it's doing, and the percentage |
+| A CI run | The workflow, how it's going, and **Open** |
+| A recording | Its size, format and time, with **Stop** |
 | A notice | The notice, with its buttons |
 
 <Shots min={320}>
-  <Shot name="glance-2-pomodoro" alt="The glance on the Pomodoro, showing Focus, session 3 of 4, 18:24, with skip and pause buttons." caption="The Pomodoro" />
-  <Shot name="glance-3-countdown" alt="The glance on a named timer, Tea, with +1 min and pause buttons." caption="A named timer" />
-  <Shot name="glance-7-stopwatch" alt="The glance on the stopwatch, at 12:34, with reset and pause buttons." caption="The stopwatch" />
-  <Shot name="glance-5-download" alt="The glance on Keynote Themes.zip, 45% downloaded." caption="A download" />
-  <Shot name="glance-6-message" alt="The glance on a message from Anna." caption="A notice" />
-  <Shot name="glance-4-event" alt="The glance on Design review, in 12 minutes, with a Join button." caption="An event about to start" />
+  <Shot name="o-glance-pomodoro" alt="The glance on the Pomodoro: Focus, session 3 of 4, 18:24, with skip and pause buttons." caption="The Pomodoro" />
+  <Shot name="glance-3-countdown" alt="The glance on a named timer, Tea, ending at 03:13 with 3:41 left, with +1 min and pause buttons." caption="A named timer" />
+  <Shot name="o-glance-stopwatch" alt="The glance on the stopwatch at 12:34, with reset and pause buttons." caption="The stopwatch" />
+  <Shot name="o-glance-download" alt="The glance on Keynote Themes.zip, downloading to Downloads, at 45%." caption="A download" />
+  <Shot name="o-glance-ci" alt="The glance on a Build run for feature/orbit, 1 of 3, with a chip for two reviews and an Open button." caption="A CI run" />
+  <Shot name="glance-24-recording" alt="The glance on a recording: 1280 × 720 · MP4, 1:23, and a red Stop button." caption="A recording" />
 </Shots>
+
+**Stop** ignores clicks for a moment after the glance appears, so a click meant for the notch can't end a recording.
 
 ## A notice's buttons
 
@@ -35,34 +47,58 @@ A notice can have buttons, and this is where they are:
 
 | Notice | Buttons |
 |---|---|
-| A notification | **Open**, which opens its app |
-| A login code | **Copy Code** |
+| A notification | **Open**, which follows the link the app put in its notification, or opens the app |
+| A login code | **Copy Code**, **Open** |
 | A finished download | **Open** and **Show**, and its icon drags out to any app |
 | A screenshot | **Show**, which opens the Tray, and **Open** |
 | An update | **Install**, or **Download** where Dynotch can't replace itself |
 | An event with a call link | **Join** |
+| A CI run that's done | **Open Run** |
+| A long command that's done | A button back to [its terminal](/terminal/) |
 | From a script | Whatever [it asked for](/dynotch-command/#notify), if it's an https link |
 
-A click on a notice with buttons brings up the glance instead of the whole notch, so a stray click can't join a call. The notice stays while the pointer is on it.
+<Shots min={320}>
+  <Shot name="o-glance-notice-buttons" alt="The glance on a download notice, Downloaded, Keynote draft.key, with Open and Show buttons." caption="A finished download" />
+  <Shot name="glance-10-code" alt="The glance on a message from Acme Bank with a verification code, and a Copy Code button." caption="A login code" />
+  <Shot name="glance-12-screenshot" alt="The glance on a screenshot added to the Tray, with Show and Open buttons." caption="A screenshot" />
+  <Shot name="o-glance-join" alt="The glance on an event notice, Design review in 5m, with a Join button." caption="An event about to start" />
+</Shots>
+
+A click on a notice with buttons brings up the glance instead of the whole notch, and so does the pointer resting on it. The notice stays while the pointer is on it.
+
+## A tool call waiting
+
+**Review**, on the row in [Live](/live/) or the card in [Agents](/agents/), turns the open notch into the glance. It shows the project, the tool and the whole command, with **Deny**, **Allow once** and a button back to the terminal. Allow is never offered anywhere else.
+
+<Shot name="o-glance-approval" alt="The glance on a Bash tool call in the dynotch project, showing the folder and swift build -c release --product Dynotch, with Back to Ghostty, Deny and Allow Once buttons." />
 
 ## Recent
 
-The last few notices worth keeping stay in memory for a while. A bell with a count shows beside the music, or among the chips with the notch empty, and a click on it lists them. A notification is only its app's name here: what it said was shown and forgotten. The list goes when Dynotch quits.
+The last six notices worth keeping stay in memory. Live's **Recent** button, with a count of those you haven't seen, lists them here. So does the bell with a count beside the music, or the **recent** chip with the notch empty. Several in a row from one place are one line, with a count.
+
+A notification is only its app's name here: what it said, a login code included, was shown and forgotten. The list goes when Dynotch quits.
+
+<Shot name="o-glance-recent" alt="The Recent list in the glance: Deployed api 4 minutes ago with an Open button, Messages 18 minutes ago, and Downloaded Keynote draft.key an hour ago." />
+
+Opened from Live, the list waits for the pointer to reach it before it can close.
 
 ## With the notch empty
 
-With nothing in the closed notch but perhaps a volume or brightness meter, the glance takes the first of these:
+With nothing live but perhaps a volume or brightness meter, the glance takes the first of these:
 
 1. A timed event that's on now or starts within 15 minutes, with **Join** if it has a call link.
 2. A track that's loaded, even a paused one.
-3. The day: the date, the battery, the weather, the next event and the Tray, each a click from its tab, with Keep Awake if it's on.
+3. The day: the date and the battery, then chips for what you haven't seen in Recent, the weather, the next event, pull requests waiting for your review, Keep Awake if it's on, the Tray and [Claude usage](/claude-usage/). Each opens where there's more: the weather in [Widgets](/widgets/), the event in [Calendar](/calendar/), Keep Awake in [Control](/control/), the Tray in the [Tray](/tray/).
 
-<Shot name="glance-8-today" alt="The glance showing Friday 30, the battery, the next event and five files in the Tray." />
+<Shots min={320}>
+  <Shot name="glance-4-event" alt="The glance on Design review, Sunday 29, from 03:22 to 04:07, in 12 minutes, with a Join button." caption="An event about to start" />
+  <Shot name="o-glance-today" alt="The glance showing Sun 29 and 100% battery, with chips for 3 recent, 65 degrees, and Lunch with Sam in 2h 20m." caption="The day" />
+</Shots>
 
 ## Getting out of it
 
-A click anywhere else on the glance, or a swipe down, opens the whole notch. A swipe up, <Keys k="Esc" /> or moving away closes it.
+A click anywhere else on the glance, or a swipe down, opens the whole notch on Live. A swipe up, <Keys k="Esc" /> or moving away closes it.
 
-## Turning it off
+## Turning it on
 
-<Path to="Settings → General → Hover shows" /> brings back the old behavior: **The full notch** opens the whole thing on hover, with no glance in between.
+<Path to="Settings → General → Hover shows" /> has two choices. **The full notch**, the one it starts with, opens the whole notch on hover. **A glance** brings up the glance first, and a click or a swipe down opens the rest.

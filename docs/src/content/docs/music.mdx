@@ -1,0 +1,62 @@
+---
+title: Music
+description: The player for Apple Music and Spotify, with synced lyrics if you want them.
+open:
+  label: Open Music
+  href: dynotch://open?tab=music
+---
+
+Music is the player for Apple Music and Spotify. macOS keeps other players' Now Playing info to Apple's own apps, so those two are the ones it follows.
+
+<Shot name="o-music" eager alt="The Music section: the album art on a blurred copy of itself, PLAYING after small bars, Midnight City by M83, a scrubber, the shuffle, previous, pause, next and repeat buttons, a star, and an AirPods Pro output button." />
+
+## The player
+
+The album art sits on a blurred, dimmed copy of itself. Beside it:
+
+- **Playing** or **Paused**, after bars that move with the music
+- the title, then the artist and album
+- a scrubber with the time gone and the time left. Drag it or click along it to move in the song
+- **Shuffle**, **Previous**, **Play** or **Pause**, **Next** and **Repeat**. Shuffle and repeat fill with the accent while they're on
+- **Favorite**, the star, for Apple Music. Spotify doesn't let other apps like songs
+- the output button, with the output's name where there's room. See [Audio and keys](/audio-keys/#outputs)
+
+Scroll over the album art to change the volume. A click on it, or **Open Music** (or **Open Spotify**) beside the camera, brings the player app forward.
+
+With nothing playing, the section offers a button for each of Music and Spotify that's installed, which starts it playing.
+
+<Shot name="o-music-empty" alt="The Music section with nothing playing: a music note where the art goes, Nothing playing, and Music and Spotify buttons." />
+
+The music also shows in [Live](/live/), as a row with previous, play and next, and the [command field](/command-field/) takes `next`, `previous`, `pause`, `vol 30` and `output AirPods`.
+
+## Artwork tint
+
+Turn off **Artwork tint** in <Path to="Settings → Appearance → Open notch" /> for a plain card in the panel's own light or dark, with the accent on the scrubber and the buttons.
+
+<Shot name="o-music-plain" alt="The Music section with Artwork tint off: the same player on a plain dark card, with the scrubber and the star in the accent." />
+
+## In the closed notch
+
+With **Closed notch shows** set to **Status dots**, the album art sits left of the camera and moving bars on the right while the music plays. When the track changes, the song's title shows for a moment underneath. See [Live activities](/live-activities/).
+
+<Shot name="04-closed-track-peek" alt="The closed notch with the album art on its left, bars on its right, and Midnight City by M83 on a row under the camera." />
+
+## Lyrics
+
+**Show synced lyrics** in <Path to="Settings → Sections → Lyrics" /> puts the line being sung under the player, across the card.
+
+<Shot name="o-music-lyrics" alt="The Music section with a line of lyrics in italics under the controls, below a thin line across the card." />
+
+Lyrics come from [LRCLIB](https://lrclib.net), a free online database. This is off until you turn it on, because it sends the title, artist, album and length of each song you play to `lrclib.net`, a couple of seconds after the song starts. Nothing is sent while it's off. See [Privacy and network](/privacy/#lyrics).
+
+A song that isn't in LRCLIB, or has no timed lyrics there, shows without a line. The lines follow the position the player last reported, so if you move around in the player app itself, they can run off until it next reports. Opening the notch asks it.
+
+### In the closed notch
+
+Once lyrics are on, **In the closed notch** puts the line on a second row under the camera as well, as wide as the song's longest line, up to 420 points. It only works with **Closed notch shows** set to **Icon and figure**.
+
+That row only shows while the music is what the closed notch is showing, with **Now playing** on, so a notice, a recording, a timer, a script, a CI run or a download takes its place. It also keeps away while **Quiet on calls** or **Quiet in full screen** applies.
+
+## Live equalizer
+
+The bars are decorative until you turn on **Live equalizer** in <Path to="Settings → Live Activities → Equalizer and keys" />. Then they follow the music. See [Audio and keys](/audio-keys/#live-equalizer).

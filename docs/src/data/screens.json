@@ -1,41 +1,9 @@
 {
-  "card-closed": [
-    900,
-    335
-  ],
-  "card-glance": [
-    1100,
-    409
-  ],
-  "card-open": [
-    1440,
-    536
-  ],
-  "10-open-nook": [
-    1568,
-    536
-  ],
-  "12-open-tray": [
-    1568,
-    536
-  ],
-  "14-open-focus": [
-    1568,
-    536
-  ],
-  "15-open-control": [
-    1568,
-    536
-  ],
   "03-closed-music": [
-    1568,
-    536
+    900,
+    190
   ],
-  "glance-1-music": [
-    1568,
-    536
-  ],
-  "03-closed-music-crop": [
+  "03-closed-music-figure": [
     900,
     190
   ],
@@ -43,7 +11,7 @@
     900,
     190
   ],
-  "05-closed-timer": [
+  "05-closed-timer-figure": [
     900,
     190
   ],
@@ -63,23 +31,39 @@
     900,
     190
   ],
-  "09-closed-notification-private": [
-    900,
-    190
-  ],
   "09-closed-notification-other-app": [
     900,
     190
   ],
-  "20-closed-timer-and-music": [
+  "09-closed-notification-private": [
     900,
     190
   ],
-  "23-closed-event-and-timer": [
+  "20-closed-timer-and-music-figure": [
     900,
     190
   ],
-  "30-closed-muted": [
+  "25-virtual-notch-idle-figure": [
+    900,
+    190
+  ],
+  "26-virtual-notch-music-figure": [
+    900,
+    190
+  ],
+  "27-line-idle-figure": [
+    900,
+    190
+  ],
+  "28-line-hover-figure": [
+    900,
+    190
+  ],
+  "29-line-music-figure": [
+    900,
+    190
+  ],
+  "30-closed-muted-figure": [
     900,
     190
   ],
@@ -87,27 +71,23 @@
     900,
     190
   ],
-  "32-closed-mute-notice": [
+  "31-closed-music-muted-figure": [
     900,
     190
   ],
-  "33-closed-on-air-camera": [
+  "33-closed-on-air-camera-figure": [
     900,
     190
   ],
-  "34-closed-on-air-mic-muted": [
+  "34-closed-on-air-mic-muted-figure": [
     900,
     190
   ],
-  "40-closed-countdown": [
+  "40-closed-countdown-figure": [
     900,
     190
   ],
-  "42-closed-two-countdowns": [
-    900,
-    190
-  ],
-  "44-closed-stopwatch-and-music": [
+  "42-closed-two-countdowns-figure": [
     900,
     190
   ],
@@ -115,19 +95,15 @@
     900,
     190
   ],
-  "51-closed-long-message": [
+  "60-closed-download-figure": [
     900,
     190
   ],
-  "60-closed-download": [
+  "61-closed-download-size-figure": [
     900,
     190
   ],
-  "61-closed-download-size": [
-    900,
-    190
-  ],
-  "62-closed-download-and-music": [
+  "62-closed-download-and-music-figure": [
     900,
     190
   ],
@@ -139,11 +115,11 @@
     900,
     190
   ],
-  "70-closed-focus": [
+  "70-closed-focus-figure": [
     900,
     190
   ],
-  "71-closed-music-and-focus": [
+  "71-closed-music-and-focus-figure": [
     900,
     190
   ],
@@ -151,7 +127,11 @@
     900,
     190
   ],
-  "73-closed-focus-off": [
+  "75-closed-keep-awake-figure": [
+    900,
+    190
+  ],
+  "83-closed-music-live-levels": [
     900,
     190
   ],
@@ -159,177 +139,13 @@
     900,
     190
   ],
+  "91-open-control-bluetooth": [
+    1600,
+    872
+  ],
   "95-closed-rain": [
     900,
     190
-  ],
-  "25-virtual-notch-idle": [
-    900,
-    190
-  ],
-  "26-virtual-notch-music": [
-    900,
-    190
-  ],
-  "27-line-idle": [
-    900,
-    190
-  ],
-  "28-line-hover": [
-    900,
-    190
-  ],
-  "29-line-music": [
-    900,
-    190
-  ],
-  "glance-1-music-crop": [
-    1000,
-    300
-  ],
-  "glance-2-pomodoro": [
-    1000,
-    300
-  ],
-  "glance-3-countdown": [
-    1000,
-    300
-  ],
-  "glance-4-event": [
-    1000,
-    300
-  ],
-  "glance-5-download": [
-    1000,
-    300
-  ],
-  "glance-6-message": [
-    1000,
-    300
-  ],
-  "glance-7-stopwatch": [
-    1000,
-    300
-  ],
-  "glance-8-today": [
-    1000,
-    300
-  ],
-  "command-1-empty": [
-    1568,
-    712
-  ],
-  "command-2-timer": [
-    1568,
-    536
-  ],
-  "command-3-sum": [
-    1568,
-    536
-  ],
-  "command-4-reminder": [
-    1568,
-    536
-  ],
-  "command-5-toggle": [
-    1568,
-    536
-  ],
-  "11-open-nook-empty": [
-    1568,
-    536
-  ],
-  "81-open-nook-outputs": [
-    1568,
-    536
-  ],
-  "84-open-nook-live-levels": [
-    1568,
-    536
-  ],
-  "93-open-nook-weather-notes": [
-    1568,
-    536
-  ],
-  "96-open-nook-timer-toggles": [
-    1568,
-    536
-  ],
-  "98-open-nook-shortcuts-calendar": [
-    1568,
-    536
-  ],
-  "widget-mirror": [
-    1568,
-    536
-  ],
-  "widget-notes": [
-    1568,
-    536
-  ],
-  "widget-shortcuts": [
-    1568,
-    536
-  ],
-  "13-open-tray-dropping": [
-    1568,
-    536
-  ],
-  "92-open-tray-selected": [
-    1568,
-    536
-  ],
-  "14-open-focus-notes": [
-    1568,
-    536
-  ],
-  "97-open-focus-busy": [
-    1568,
-    536
-  ],
-  "91-open-control-bluetooth": [
-    1568,
-    536
-  ],
-  "16-open-nook-glass": [
-    1568,
-    536
-  ],
-  "17-open-focus-glass": [
-    1568,
-    536
-  ],
-  "18-open-control-pink-round": [
-    1568,
-    536
-  ],
-  "19-open-tray-teal-square": [
-    1568,
-    536
-  ],
-  "accent-blue-control": [
-    1568,
-    536
-  ],
-  "accent-green-control": [
-    1568,
-    536
-  ],
-  "accent-orange-control": [
-    1568,
-    536
-  ],
-  "accent-red-control": [
-    1568,
-    536
-  ],
-  "accent-yellow-control": [
-    1568,
-    536
-  ],
-  "accent-graphite-control": [
-    1568,
-    536
   ],
   "capture-1-selection": [
     1600,
@@ -339,23 +155,311 @@
     1600,
     1000
   ],
+  "capture-2-editor-light": [
+    1600,
+    1000
+  ],
   "capture-4-pinned-dark": [
     1400,
     860
+  ],
+  "capture-4-pinned-light": [
+    1400,
+    860
+  ],
+  "card-closed": [
+    900,
+    335
+  ],
+  "card-glance": [
+    1100,
+    409
+  ],
+  "card-open": [
+    1440,
+    536
+  ],
+  "command-3-sum": [
+    1600,
+    760
+  ],
+  "command-4-reminder": [
+    1600,
+    760
+  ],
+  "glance-10-code": [
+    1000,
+    204
+  ],
+  "glance-12-screenshot": [
+    1000,
+    204
+  ],
+  "glance-24-recording": [
+    1000,
+    212
+  ],
+  "glance-3-countdown": [
+    1000,
+    212
+  ],
+  "glance-4-event": [
+    1000,
+    212
+  ],
+  "o-agents-dark": [
+    1600,
+    872
+  ],
+  "o-agents-light": [
+    1600,
+    872
+  ],
+  "o-calendar-1-dark": [
+    1600,
+    872
+  ],
+  "o-calendar-5-no-permission": [
+    1600,
+    872
+  ],
+  "o-calendar-7-tomorrow": [
+    1600,
+    872
+  ],
+  "o-clipboard-dark": [
+    1600,
+    872
+  ],
+  "o-clipboard-light": [
+    1600,
+    872
+  ],
+  "o-clipboard-off": [
+    1600,
+    872
+  ],
+  "o-clipboard-refused": [
+    1600,
+    872
+  ],
+  "o-clipboard-search": [
+    1600,
+    872
+  ],
+  "o-command-empty-dark": [
+    1600,
+    760
+  ],
+  "o-command-empty-light": [
+    1600,
+    760
+  ],
+  "o-command-learned-dark": [
+    1600,
+    760
+  ],
+  "o-command-tea-dark": [
+    1600,
+    760
+  ],
+  "o-command-tea-light": [
+    1600,
+    760
+  ],
+  "o-control": [
+    1600,
+    872
+  ],
+  "o-control-awake": [
+    1600,
+    872
+  ],
+  "o-control-low-battery": [
+    1600,
+    872
+  ],
+  "o-focus-1-dark": [
+    1600,
+    872
+  ],
+  "o-focus-1-light": [
+    1600,
+    872
+  ],
+  "o-focus-6-busy": [
+    1600,
+    872
+  ],
+  "o-focus-7-hours": [
+    1600,
+    1038
+  ],
+  "o-glance-approval": [
+    1246,
+    290
+  ],
+  "o-glance-approval-several": [
+    1246,
+    346
+  ],
+  "o-glance-ci": [
+    1000,
+    212
+  ],
+  "o-glance-download": [
+    1000,
+    204
+  ],
+  "o-glance-join": [
+    1000,
+    204
+  ],
+  "o-glance-music": [
+    1000,
+    244
+  ],
+  "o-glance-notice-buttons": [
+    1000,
+    204
+  ],
+  "o-glance-pomodoro": [
+    1000,
+    212
+  ],
+  "o-glance-recent": [
+    1000,
+    304
+  ],
+  "o-glance-stopwatch": [
+    1000,
+    212
+  ],
+  "o-glance-today": [
+    1000,
+    208
+  ],
+  "o-live": [
+    1600,
+    900
+  ],
+  "o-live-light": [
+    1600,
+    900
+  ],
+  "o-music": [
+    1600,
+    872
+  ],
+  "o-music-empty": [
+    1600,
+    872
+  ],
+  "o-music-lyrics": [
+    1600,
+    872
+  ],
+  "o-music-outputs": [
+    1600,
+    872
+  ],
+  "o-music-plain": [
+    1600,
+    872
+  ],
+  "o-notes-1-dark": [
+    1600,
+    872
+  ],
+  "o-notes-1-light": [
+    1600,
+    872
+  ],
+  "o-notes-5-left-behind": [
+    1600,
+    872
+  ],
+  "o-place-arc": [
+    1600,
+    957
+  ],
+  "o-place-band": [
+    1600,
+    957
+  ],
+  "o-place-left": [
+    1600,
+    957
+  ],
+  "o-place-sides": [
+    1600,
+    957
+  ],
+  "o-rows-bar-focus": [
+    1600,
+    872
+  ],
+  "o-rows-bar-live": [
+    1600,
+    992
+  ],
+  "o-settings-appearance-dark": [
+    1600,
+    1164
+  ],
+  "o-settings-appearance-light": [
+    1600,
+    1164
+  ],
+  "o-settings-sections-dark": [
+    1600,
+    1164
+  ],
+  "o-settings-sections-light": [
+    1600,
+    1164
+  ],
+  "o-tray-dark": [
+    1600,
+    872
+  ],
+  "o-tray-dropping": [
+    1600,
+    872
+  ],
+  "o-tray-dropping-image": [
+    1600,
+    872
+  ],
+  "o-tray-light": [
+    1600,
+    872
+  ],
+  "o-tray-target": [
+    1600,
+    872
+  ],
+  "o-widgets-one": [
+    1600,
+    872
+  ],
+  "o-widgets-rain-light": [
+    1600,
+    872
+  ],
+  "o-widgets-shortcuts-timer": [
+    1600,
+    872
+  ],
+  "o-widgets-weather-clock": [
+    1600,
+    872
   ],
   "settings-1-general-dark": [
     1600,
     1164
   ],
   "settings-1-general-light": [
-    1600,
-    1164
-  ],
-  "settings-2-appearance-dark": [
-    1600,
-    1164
-  ],
-  "settings-2-appearance-light": [
     1600,
     1164
   ],
@@ -367,11 +471,7 @@
     1600,
     1164
   ],
-  "settings-4-nook-dark": [
-    1600,
-    1164
-  ],
-  "settings-4-nook-light": [
+  "settings-4-nook-dark-4": [
     1600,
     1164
   ],
@@ -411,36 +511,72 @@
     1600,
     1164
   ],
+  "size-large-2-nook-batteries": [
+    1600,
+    856
+  ],
+  "stage-closed": [
+    1600,
+    900
+  ],
+  "stage-control": [
+    1600,
+    900
+  ],
+  "stage-glance": [
+    1600,
+    900
+  ],
+  "stage-live": [
+    1600,
+    900
+  ],
+  "stage-music": [
+    1600,
+    900
+  ],
+  "stage-tray": [
+    1600,
+    900
+  ],
   "welcome-1-notch-dark": [
-    1520,
-    1440
+    1600,
+    1333
   ],
   "welcome-1-notch-light": [
-    1520,
-    1440
+    1600,
+    1333
   ],
   "welcome-2-highlights-dark": [
-    1520,
-    1440
+    1600,
+    1333
   ],
   "welcome-2-highlights-light": [
-    1520,
-    1440
+    1600,
+    1333
   ],
   "welcome-3-permissions-dark": [
-    1520,
-    1440
+    1600,
+    1333
   ],
   "welcome-3-permissions-light": [
-    1520,
-    1440
+    1600,
+    1333
   ],
   "welcome-4-done-dark": [
-    1520,
-    1440
+    1600,
+    1333
   ],
   "welcome-4-done-light": [
-    1520,
-    1440
+    1600,
+    1333
+  ],
+  "widget-notes": [
+    1600,
+    872
+  ],
+  "widget-toggles": [
+    1600,
+    872
   ]
 }

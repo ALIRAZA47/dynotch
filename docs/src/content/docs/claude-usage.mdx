@@ -3,7 +3,7 @@ title: Claude usage
 description: How much of Claude's limits you've used, as a ring in the glance.
 ---
 
-If you use [Claude Code](https://claude.com/claude-code), Dynotch can show how much of your 5-hour and 7-day limits you've used and when they reset, as a ring in the [glance](/glance/). A heads-up comes when one of them reaches 80%.
+If you use [Claude Code](https://claude.com/claude-code), Dynotch can show how much of your 5-hour and 7-day limits you've used and when they reset, as a ring in the [glance](/glance/) and along the foot of the [Agents](/agents/#the-agents-section) section. A heads-up comes when one of them reaches 80%.
 
 The numbers come from Claude Code's [status line](https://code.claude.com/docs/en/statusline), so there's one line to add to its settings.
 
@@ -54,6 +54,10 @@ A chip in the day's row, like **62% of 5 h**, turns the [glance](/glance/#with-t
 
 The ring turns orange at 80% and red at 95%.
 
+## In Agents
+
+While there are Claude Code sessions, the [Agents](/agents/#the-agents-section) section has both limits side by side along its foot, as bars: **5-hour limit** and **7-day limit**, each with how much is used and when it resets, like **41% · resets 06:24**. A reset 20 hours or more away shows as a weekday. Once a limit's reset time has passed, it says **Reset**.
+
 ## How fresh the numbers are
 
 They arrive with each message, and nothing polls for them, so they're only as fresh as the last active session. The glance always says how old they are. Between sessions they stay as they were, and a relaunch doesn't lose them.
@@ -76,7 +80,7 @@ Claude usage: 62% of 5 h · 9% of 7 d · updated 3m ago
 
 ## Turning it off
 
-<Path to="Settings → Live Activities" /> has a **Claude usage** switch. With it off there's no ring, no chip and no heads-up. The numbers still arrive quietly, so they're right when you turn it back on. To stop them arriving, take `statusLine` out of `settings.json`.
+<Path to="Settings → Live Activities" /> has a **Claude usage** switch. With it off there's no ring, no chip, no bars in Agents and no heads-up. The numbers still arrive quietly, so they're right when you turn it back on. To stop them arriving, take `statusLine` out of `settings.json`.
 
 ## What Dynotch keeps
 

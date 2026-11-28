@@ -1,0 +1,61 @@
+---
+title: Calendar
+description: Your next event, the rest of the day, and a heads-up before a meeting.
+open:
+  label: Open Calendar
+  href: dynotch://open?tab=calendar
+---
+
+Calendar shows what's next and what's left of today. Beside the camera are the date and how many events there are today.
+
+<Shot name="o-calendar-1-dark" eager alt="The Calendar section: an Up next card for Standup in 12 minutes on Google Meet with Open in Calendar and Join, and three more events below, each with its time and a bar in its calendar's color." />
+
+## Up next
+
+The card at the top has the next event in full: when it is, its title, its times and where it is, with **Open in Calendar** and, when it has a call, **Join**.
+
+| The card says | When |
+|---|---|
+| Up next · in 12m | The next event today |
+| Now · until 10:45 | One that's happening |
+| Tomorrow · 9:30 | Today's are over, so it's tomorrow's first |
+| Today, over Nothing else today | No more timed events today, and none tomorrow |
+
+Where it is comes from the event's location, or the call service when the location is only the call's link.
+
+<Shot name="o-calendar-7-tomorrow" alt="The Calendar section after the day's last event, with Tomorrow at 9:30 over Standup on Google Meet, and no rows underneath." />
+
+## The rest of the day
+
+The rest of today runs underneath as rows, all-day events first, each with its start time, a bar in its calendar's color, and when it ends and where. An event that's under way has its time in the accent. Each row has **Open**, and **Join** when it has a call, shown as **Row actions** in <Path to="Settings → Appearance" /> says. The list scrolls when there are more than fit.
+
+Events you've declined, and cancelled ones, are left out. Turn off **Show all-day events** in <Path to="Settings → Sections → Calendar" /> to leave those out too.
+
+## Join
+
+**Join** opens the call's link. Dynotch looks for one in the event's URL, location and notes, and takes it only when it's an `https` link to Zoom, Google Meet, Teams, Webex, FaceTime, Whereby, GoToMeeting or Amazon Chime. Anything else, like a `file://` link in an invitation, gets no button.
+
+From anywhere, `join` in the [command field](/command-field/) joins the next meeting with a link.
+
+## Before an event
+
+Five minutes before an event, a notice shows in the closed notch, and another as it starts. When the event has a call, the notice has **Join**, which shows in the glance, so a stray click on the notch never joins a call. All-day events don't get one. Turn them off with **Upcoming events** in <Path to="Settings → Live Activities" />.
+
+<Shots min={320}>
+  <Shot name="08-closed-event" alt="The closed notch saying Design review is in five minutes." caption="In the closed notch" />
+  <Shot name="o-glance-join" alt="The glance for Design review in 5 minutes, with a Join button." caption="In the glance" />
+</Shots>
+
+With **Closed notch shows** set to **Status dots**, a dot shows beside the camera for the 10 minutes before an event: in the accent when it has a call to join, white when not.
+
+While you're on a call or something fills the screen, the notice still shows, but says Calendar instead of the event's name. See [Quiet](/live-activities/#quiet).
+
+## Adding events
+
+**New event**, beside the camera, opens the [command field](/command-field/#events) with `cal ` typed in. Type the name, then the day and the time, like `cal dentist fri 3pm`, and press <Keys k="Return" />. The event goes to your default calendar.
+
+## The Calendar permission
+
+The section needs the Calendar permission. Until you give it, the section shows **Allow Calendar**.
+
+<Shot name="o-calendar-5-no-permission" alt="The Calendar section asking for access, with See what's next without leaving your work and an Allow Calendar button." />

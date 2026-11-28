@@ -3,9 +3,9 @@ title: Command field
 description: Timers, notes, reminders, events, toggles and sums, all from one field.
 ---
 
-Press <Keys k="⌃⌥K" /> from anywhere, or click **Type a command** in the open notch's header. With nothing typed, it lists what you use most, then one of each thing it can do.
+The command field is always at the foot of the open notch: **Type a command: tea 4m, note…, tray**. Click it, or press <Keys k="⌃⌥K" /> from anywhere, and the section above gives way to what the command can do, while the field stays where it is. With nothing typed, it lists what you use most, then one of each thing it can do.
 
-<Shot name="command-1-empty" eager alt="The command field open and empty, suggesting a timer, a note, a reminder, Dark Mode, a profile and a sum." />
+<Shot name="o-command-empty" themed eager alt="The open notch titled Command, Type, then Return, with six rows to try: Start a timer, New note, Remind me, Dark Mode, Switch profile and Calculate or convert, each with what to type, over the field at the foot, ringed in the accent." />
 
 ## What you can type
 
@@ -37,27 +37,46 @@ Press <Keys k="⌃⌥K" /> from anywhere, or click **Type a command** in the ope
 | `connect keyboard`, `disconnect AirPods` | Connects or disconnects a Bluetooth device |
 | `join` | Joins the meeting that's on, or the next one today with a link |
 | `clear tray` | Clears the Tray, all but what's pinned |
-| `clip`, `clip rebase` | Lists or searches what you've [copied](/tray/#clipboard), pinned first, and Return copies it back. `clips` and `clipboard` work too |
+| `clip`, `clip rebase` | Lists or searches what you've [copied](/clipboard/), pinned first, and Return copies it back. `clips` and `clipboard` work too |
 | `run Morning routine` | Runs a Shortcut |
 | `Work`, or `profile Work` | Switches to that [profile](/profiles/) |
-| `tray`, `focus`, `control` | Opens a tab |
+| `music`, `tray`, `notes`, `control` | Opens that section. See [Opening a section](#opening-a-section) |
 | `settings`, `settings tray` | Opens Settings, or one of its pages |
 
 It also finds notes and Tray files by what's in their names and text, so typing a word from a note brings it up. What you've copied only shows on a line that starts with `clip`.
 
-<Note>`focus` starts with the same word as a focus session, so that row comes first and Return runs it. To open the tab, press <Keys k="↓" /> first.</Note>
+## Opening a section
+
+Type the start of a section's name, and **Open** and the section's name is a row. Return goes there, and the field gives way to it. Only sections that are on are offered.
+
+| Section | Words that open it |
+|---|---|
+| Live | `live`, `now` |
+| Music | `music`, `player` |
+| Tray | `tray`, `files` |
+| Clipboard | `clipboard`, `copied`. `clip` on its own searches what you've copied, so this takes `clipb` at least |
+| Focus | `focus`, `timers`, `reminders` |
+| Notes | `notes` |
+| Calendar | `calendar`, `events`, `agenda`. `cal` adds an event, so this takes `cale` at least |
+| Control | `control`, `toggles`, `batteries`, `stats`, `volume`, `brightness` |
+| Agents | `agents`, `claude`, `sessions` |
+| Widgets | `widgets`, `home`, `nook` |
+
+This is how to get around with **Section buttons** set to **Hidden · type to go** in <Path to="Settings → Appearance" />.
+
+<Note>`focus` starts with the same word as a focus session, so that row comes first and Return runs it. To open the section, press <Keys k="↓" /> first.</Note>
 
 ## Timers
 
 A name and a time starts a timer. `eggs 90s`, `nap 1h30` and `laundry 45` all work, and a number on its own means minutes. Timers run up to 24 hours. See [Focus](/focus/#named-timers).
 
-<Shot name="command-2-timer" alt="The command field with tea 4m typed in, offering to start Tea for four minutes." />
+<Shot name="o-command-tea" themed alt="The command field with tea 4m typed in, and one result: Start “Tea” for 4 min." />
 
 ## Reminders
 
 The time comes out of the title, so `remind Call Sam 5pm` makes a reminder called "Call Sam", due at five. A time that's passed means tomorrow.
 
-<Shot name="command-4-reminder" alt="The command field with remind Call Sam 5pm typed in, offering a reminder called Call Sam for today at 17:00." />
+<Shot name="command-4-reminder" alt="The command field with remind Call Sam 5pm typed in, offering Remind me: Call Sam, for today at 17:00." />
 
 The reminder goes to the Reminders app, so it needs the Reminders permission. The field asks for it the first time.
 
@@ -101,7 +120,7 @@ The event goes to the Calendar app, so it needs the Calendar permission. The fie
 
 Answers show up as you type, and Return copies them. All of it is worked out on your Mac.
 
-<Shot name="command-3-sum" alt="The command field with 18% of 240 typed in, answering 43.2." />
+<Shot name="command-3-sum" alt="The command field with 18% of 240 typed in, answering = 43.2, with copy beside it." />
 
 Conversions cover length, mass, temperature, volume, speed and data sizes. Sizes go in thousands, as macOS counts them, so `1 gb to mb` is 1000. For 1,024s, use `kib`, `mib`, `gib` and `tib`.
 
@@ -143,10 +162,12 @@ It needs macOS 26 and languages that are already installed. If they aren't, the 
 
 The commands you've run lately and run often rise to the top of the empty field, so <Keys k="⌃⌥K" /> then <Keys k="Return" /> repeats the one you use most, if it needs nothing more. A timer, a note, a reminder, an event, a sum, a translation or a level fills the field for you to finish. Only the command is counted, like **Keep the Mac awake** or a Shortcut by its name, with how often and when you last ran it. What you type is never kept: `tea 4m` counts as a timer, and a note counts as a note.
 
+<Shot name="o-command-learned-dark" alt="The command field with nothing typed, headed Suggestions: Pause the stopwatch, Open Tray and Keep the Mac awake first, then Start a timer, New note and Remind me with what to type." />
+
 A Shortcut, a profile, **Join** and **Sleep** are typed out by the first <Keys k="Return" />, and the second runs them, so a stray one can't. Clearing the Tray and disconnecting a device never show up there at all. Nor do outputs and connecting a device.
 
 ## Turning it off
 
-**Open it with <Keys k="⌃⌥K" />** in <Path to="Settings → General → Command field" /> turns off the shortcut. The field is still there in the open notch's header.
+**Open it with <Keys k="⌃⌥K" />** in <Path to="Settings → General → Command field" /> turns off the shortcut. The field is still there at the foot of the open notch.
 
 **Suggest what you use**, in the same place, goes back to the same six suggestions and forgets what it counted.

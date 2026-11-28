@@ -1,0 +1,52 @@
+---
+title: Live
+description: Everything going on right now, most urgent first. Where the notch opens.
+open:
+  label: Open Live
+  href: dynotch://open?tab=live
+---
+
+Live is where the notch opens: everything going on right now, as rows, most urgent first. A tool call waiting for you sits above the music, and the music above a timer; only a meeting that's just started or about to start, with a call link, can come before a tool call. It's always there, and the section buttons start with it.
+
+<Shot name="o-live" eager alt="Live in the open notch: Design review starting in 13 minutes with a Join button, Midnight City playing, the Tea and Laundry timers running and Bread dough paused, over the command field." />
+
+The band beside the camera says **Live now**, with how many things there are and the time. Up to five rows show, and the panel grows to fit them. With nothing going on, Live says so.
+
+## What's listed
+
+Rows come in this order, and within each kind, what's sooner comes first. Waiting tool calls and meetings share the first place: a meeting that has already started comes before the tool calls, and one still to come after them.
+
+| Row | Buttons | A click opens |
+|---|---|---|
+| A tool call waiting for you | **Review** | [Agents](/agents/) |
+| A meeting with a call link that starts within 15 minutes, or started in the last 10 | **Join** | [Calendar](/calendar/) |
+| A [recording](/capture/#recording) | **Stop** | |
+| The music, playing or paused | Previous, play or pause, next | [Music](/music/) |
+| The Pomodoro and named timers, the one that ends soonest first | Skip on the Pomodoro, Cancel on a timer, and pause or resume | [Focus](/focus/) |
+| The stopwatch | Reset, start or stop | [Focus](/focus/) |
+| A [CI run](/ci/) | **Open** | |
+| [Downloads](/downloads/), with the percentage or the size so far | | |
+| A [script's progress](/dynotch-command/#progress) | | |
+| Claude Code sessions at work | | [Agents](/agents/) |
+| The event that's on now, and the next one within three hours | **Join**, if it has a call link | [Calendar](/calendar/) |
+| The muted microphone | **Unmute** | [Control](/control/) |
+| The Focus that's on | | |
+| Keep Awake | **Turn Off** | [Control](/control/) |
+
+Rows follow their switches in <Path to="Settings → Live Activities" />: turn off **Now playing**, say, and the music leaves Live too.
+
+## A row's buttons
+
+A row shows what it's doing on the right, like **Playing**, **Running** or **Waiting**, and its buttons take that place under the pointer. <Path to="Settings → Appearance → Row actions" /> moves them: always shown, the main one only, in an action bar over the command field, beside the camera, or behind a **···** menu. See [Appearance](/appearance/).
+
+<Shot name="o-rows-bar-live" alt="Live with Row actions set to Action bar: the rows, with a bar over the command field saying Point at a row for its actions." caption="With Row actions set to Action bar" />
+
+A tool call never has **Allow** on its row. **Review** turns the notch to the [glance](/glance/#a-tool-call-waiting), where the whole command shows, and that's the only place it can be allowed.
+
+## Recent
+
+Once a notice worth keeping has been posted, a **Recent** button joins the band, with a count of those you haven't seen. It turns the notch to the glance, with the [list](/glance/#recent) there.
+
+## Live's button
+
+Live's section button shows how many things are live. While a tool call waits, it wears a dot in the accent, as Agents' button does. With the notch closed, what's live shows as [status dots](/live-activities/#status-dots) beside the camera.

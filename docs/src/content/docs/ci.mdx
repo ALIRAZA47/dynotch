@@ -3,7 +3,7 @@ title: CI
 description: GitHub Actions on your branch in the closed notch, through to pass or fail.
 ---
 
-While GitHub Actions runs on your branch, the closed notch shows the workflow's name on the left and how it's going on the right. When it's over, a notice says **Passed** or **Failed**, with a button that opens the run. The glance also counts the pull requests waiting for your review.
+While GitHub Actions runs on your branch, the notch shows how it's going: a row in [Live](/live/) and in [Agents](/agents/), and in the closed notch a white dot or, with **Icon and figure**, the workflow's name. When it's over, a notice says **Passed** or **Failed**, with a button that opens the run. The glance and Agents also count the pull requests waiting for your review.
 
 ## What it needs
 
@@ -49,9 +49,11 @@ export DYNOTCH_CI_AFTER_PUSH=0
 
 ## What it shows
 
-The right ear says **Queued**, **Waiting** or **Running**, then how long the run has been going. With several workflows on one push, it says how many are over instead, like **1 of 3**. None of it ticks: it changes when Dynotch looks, every 15 seconds on power, 30 on battery and 60 in Low Power Mode. Nothing looks while [nobody's at the Mac](/energy/), and it catches up when someone is.
+With **Closed notch shows** set to **Status dots**, a run is a white dot to the left of the camera, among the Agents section's. With **Icon and figure**, the workflow's name is on the left, and the right ear says **Queued**, **Waiting** or **Running**, then how long the run has been going. With several workflows on one push, it says how many are over instead, like **1 of 3**. None of it ticks: it changes when Dynotch looks, every 15 seconds on power, 30 on battery and 60 in Low Power Mode. Nothing looks while [nobody's at the Mac](/energy/), and it catches up when someone is.
 
-The [glance](/glance/) shows the workflow, the branch, how long it's been going and how many runs there are, with **Open** for the run on GitHub.
+The [glance](/glance/) shows the workflow, the branch, how long it's been going and how many runs there are, with **Open** for the run on GitHub. Live has a row for it with the workflow and the repository, and Agents one with the workflow, each with **Open** too.
+
+<Shot name="o-glance-ci" alt="The glance for a CI run: a ring round a branch symbol, Build, feature/orbit · 2m · 3 runs, 1 of 3 in the right ear, a chip for 2 reviews and an Open button." />
 
 ## How a push ends
 
@@ -82,7 +84,7 @@ A new push to the same branch replaces the one being followed, and the older com
 
 ## Reviews waiting
 
-Once you've used `dynotch ci`, Dynotch also counts the open pull requests waiting for your review, every 15 minutes, 30 on battery and 60 in Low Power Mode. The count is a chip in the glance, **3 reviews**, which opens [your review requests](https://github.com/pulls/review-requested) on GitHub. Dynotch calls `gh` by itself only once you've asked for CI.
+Once you've used `dynotch ci`, Dynotch also counts the open pull requests waiting for your review, every 15 minutes, 30 on battery and 60 in Low Power Mode. The count is a chip in the glance, which opens [your review requests](https://github.com/pulls/review-requested) on GitHub, and a row in [Agents](/agents/#the-agents-section) with **Open**, which goes to the same page. Dynotch calls `gh` by itself only once you've asked for CI.
 
 ## Turning it off
 

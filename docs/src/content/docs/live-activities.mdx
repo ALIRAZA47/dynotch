@@ -3,9 +3,111 @@ title: Live activities
 description: What the closed notch shows beside the camera.
 ---
 
-With the notch closed, what's going on shows up beside the camera, without opening anything. The closed notch stays black, so it blends with the camera housing, and grows only as far as it has to.
+With the notch closed, what's going on shows up beside the camera, without opening anything. The closed notch stays black whatever the theme, so it blends with the camera housing, and grows only as far as it has to.
 
-<Shot name="03-closed-music" eager alt="A MacBook menu bar with the closed notch showing album art on its left and an equalizer on its right." />
+## Status dots
+
+This is how Dynotch starts: a small dot for each thing that's live, either side of the camera.
+
+<Shot name="03-closed-music" eager alt="The closed notch with album art and two white dots left of the camera, and moving bars on the right." />
+
+| Dot | What it means |
+|---|---|
+| White | Something's running: a timer, a download, a script, a CI run, Claude Code at work, Keep Awake, the muted mic |
+| The accent, with a halo | It waits on you: a tool call, a Claude Code session asking, or an event with a call link that starts within 10 minutes |
+| Red | The screen is being recorded |
+
+They line up in the order of the section buttons. Those for Live, Tray, Focus and Agents go left of the camera, and those for Control and Calendar go right:
+
+| What has a dot | Where |
+|---|---|
+| A [recording](/capture/#recording) | Left, red |
+| A [download](/downloads/) | Left |
+| The Pomodoro, a named timer or the stopwatch, while one runs | Left |
+| [Claude Code](/agents/): working, or waiting on you | Left, white or the accent |
+| A [CI run](/ci/) | Left |
+| A [script's progress](/dynotch-command/#progress) | Left |
+| Keep Awake | Right |
+| The [muted microphone](/microphone/) | Right |
+| An event in the next 10 minutes | Right, the accent if it has a call link |
+
+While Apple Music or Spotify plays, the album art sits on the left and bars that move with the music on the right, in place of a dot. The bars take the album's color, or the accent with **Artwork tint** off in <Path to="Settings → Appearance" />.
+
+Each dot follows its switch in <Path to="Settings → Live Activities" />, and VoiceOver reads out what each one stands for.
+
+<Shot name="31-closed-music-muted" alt="The closed notch with album art and two white dots on the left, and a white dot and the moving bars on the right." caption="With the mic muted, a dot joins the right side" />
+
+### What still shows in full
+
+Dots can't say much, so some things take the closed notch as they always have: notices, like charging, an event five minutes away or a device connecting; [notification peeks](/notifications/), with the app's own icon; the volume and brightness meter; and the song's name when the track changes. When they've had their moment, the dots come back.
+
+<Shots min={320}>
+  <Shot name="04-closed-track-peek" alt="The closed notch with album art and moving bars, and Midnight City · M83 on a row under the camera." caption="Track changes" />
+  <Shot name="06-closed-volume" alt="The closed notch as a volume meter, with a speaker on the left and a level bar on the right." caption="Volume" />
+  <Shot name="07-closed-charging" alt="The closed notch with a green bolt and 82%." caption="Charging" />
+  <Shot name="08-closed-event" alt="The closed notch with a calendar, in 5m, and Design review on a row under the camera." caption="An event five minutes away" />
+  <Shot name="09-closed-notification" alt="The closed notch with the app's icon and now beside the camera, and a message from Anna on two rows underneath." caption="A notification" />
+  <Shot name="45-closed-timer-done" alt="The closed notch with a bell and Done, and Tea · 4 min on a row underneath." caption="A timer ending" />
+  <Shot name="72-closed-focus-on" alt="The closed notch with a moon and On, and Do Not Disturb on a row underneath." caption="A Focus turning on" />
+  <Shot name="90-closed-screenshot" alt="The closed notch saying Screenshot, Added to the Tray." caption="A screenshot in the Tray" />
+  <Shot name="95-closed-rain" alt="The closed notch with a rain cloud, in 15m, and Rain starting soon underneath." caption="Rain on its way" />
+</Shots>
+
+A click on the closed notch opens it on [Live](/live/), where each of these is a row. While a notice has buttons, a tool call is waiting for you, or a recording runs, the click brings up the [glance](/glance/) instead.
+
+## Closed notch shows
+
+<Path to="Settings → Appearance → Closed notch shows" /> picks what sits beside the camera.
+
+| Choice | Beside the camera |
+|---|---|
+| Status dots | A dot for each thing that's live, with the album art and bars while music plays. This is how it starts |
+| Icon and figure | The live activity itself, as before 2.0: its icon on the left and its figure on the right, like a timer's ring and the time left |
+| Nothing | Only the camera housing, apart from notices and the song's name on a track change |
+
+Whichever you choose, the notices above still show in full, and the [on-air ring](/microphone/) still outlines the notch while a camera or the mic is in use.
+
+<Note>The line being sung shows in the closed notch only with **Icon and figure**. Turn on **Show synced lyrics** and **In the closed notch** in <Path to="Settings → Sections → Lyrics" />. See [Music](/music/).</Note>
+
+## Icon and figure
+
+With **Icon and figure**, the closed notch shows the live thing itself.
+
+<Shots min={320}>
+  <Shot name="03-closed-music-figure" alt="The closed notch with album art on the left and moving bars on the right." caption="Music" />
+  <Shot name="05-closed-timer-figure" alt="The closed notch with a red timer ring on the left and 18:24 on the right." caption="The Pomodoro" />
+  <Shot name="40-closed-countdown-figure" alt="The closed notch with a ring and Tea on the left and 3:41 on the right." caption="A named timer" />
+  <Shot name="60-closed-download-figure" alt="The closed notch with a download ring on the left and 45% on the right." caption="A download" />
+  <Shot name="30-closed-muted-figure" alt="The closed notch with a red crossed-out microphone at the end of the right ear." caption="The muted mic" />
+  <Shot name="70-closed-focus-figure" alt="The closed notch with a moon at the end of the right ear." caption="A Focus that's on" />
+  <Shot name="75-closed-keep-awake-figure" alt="The closed notch with an orange cup at the end of the right ear." caption="Keep Awake" />
+</Shots>
+
+The main activity follows this order, and the first that applies takes the notch:
+
+1. Notices
+2. A recording
+3. The song's name
+4. A script's progress
+5. The timer that ends soonest
+6. A CI run
+7. A download
+8. Music
+
+### Two at once
+
+A second activity keeps a small glyph at the end of the right ear while another takes the notch: a recording's red dot, how many tool calls are waiting, the mute badge, how many notices are waiting, a script's, a timer's or a download's ring, a CI run, Keep Awake's cup, the Focus that's on, or the album art.
+
+<Shots min={320}>
+  <Shot name="20-closed-timer-and-music-figure" alt="The Pomodoro in the closed notch, with the album art as a small glyph at the end of the right ear." caption="A timer, with the music as a glyph" />
+  <Shot name="42-closed-two-countdowns-figure" alt="The Tea timer with a second timer's ring at the end of the right ear." caption="Two named timers" />
+  <Shot name="62-closed-download-and-music-figure" alt="A download's ring and 45%, with the album art as a glyph." caption="A download, with the music as a glyph" />
+  <Shot name="71-closed-music-and-focus-figure" alt="Music in the closed notch, with the Work Focus's briefcase as a glyph." caption="Music, with a Focus as a glyph" />
+</Shots>
+
+A notice keeps its glyph whatever **Closed notch shows** says, so a recording's red dot stays beside it.
+
+Turn **Two at once** off in <Path to="Settings → Live Activities → Options" /> to show only the main one. A status like the mute badge or your Focus's symbol then shows only when nothing else does. A recording's red dot stays beside a notice all the same.
 
 ## What it can show
 
@@ -13,16 +115,16 @@ Each one has a switch in <Path to="Settings → Live Activities" />. All of them
 
 | Activity | What it shows |
 |---|---|
-| Now playing | Artwork and an equalizer while music plays, with [the line being sung](/nook/#lyrics) on a second row if you turn that on |
-| Track changes | The song's name when the track changes |
+| Now playing | Artwork and an equalizer while music plays |
+| Track changes | The song's name when the track changes. It needs Now playing |
 | Focus timer | A countdown while the timer runs |
 | Volume & brightness | A meter as you change them |
 | Charging | The battery level when you plug in |
 | Low battery | For the Mac and Bluetooth devices |
-| Upcoming events | Five minutes before they start |
+| Upcoming events | Five minutes before they start, and again as they start |
 | Bluetooth devices | When one connects, with its battery |
 | Muted microphone | A red badge while the mic is muted |
-| Timers | Named timers and the stopwatch from the Focus tab |
+| Timers | Named timers and the stopwatch from the [Focus](/focus/) section |
 | Downloads | Progress as a file downloads, and a notice when it's done |
 | Focus | Your Focus's symbol while one is on, and a notice when it changes |
 | Notifications | Messages, Mail, Slack and more as they arrive |
@@ -34,20 +136,7 @@ Each one has a switch in <Path to="Settings → Live Activities" />. All of them
 
 <Note>**Focus** and **Notifications** need [Full Disk Access](/permissions/#full-disk-access), and show nothing without it.</Note>
 
-A few other things use the same space: a [recording](/capture/#recording), with a red dot and the time, a Shortcut finishing, a screenshot landing in the Tray, rain about to start, a new version of Dynotch, and whatever your [scripts](/dynotch-command/) say.
-
-<Shots min={320}>
-  <Shot name="04-closed-track-peek" alt="The closed notch with the song title and artist on a row under the camera." caption="Track changes" />
-  <Shot name="05-closed-timer" alt="The closed notch with a timer ring on the left and 18:24 on the right." caption="Focus timer" />
-  <Shot name="06-closed-volume" alt="The closed notch as a volume meter." caption="Volume" />
-  <Shot name="07-closed-charging" alt="The closed notch with a green bolt and 82%." caption="Charging" />
-  <Shot name="08-closed-event" alt="The closed notch saying Design review is in five minutes." caption="An event five minutes away" />
-  <Shot name="09-closed-notification" alt="The closed notch with a message from Anna on a row under the camera." caption="A notification" />
-  <Shot name="60-closed-download" alt="The closed notch with a download ring and 45%." caption="A download" />
-  <Shot name="72-closed-focus-on" alt="The closed notch saying Do Not Disturb is on." caption="A Focus turning on" />
-  <Shot name="90-closed-screenshot" alt="The closed notch saying a screenshot was added to the Tray." caption="A screenshot in the Tray" />
-  <Shot name="95-closed-rain" alt="The closed notch saying rain is starting soon, in 15 minutes." caption="Rain on its way" />
-</Shots>
+A few other things use the same space: a Shortcut finishing, a screenshot landing in the Tray, rain about to start, a new version of Dynotch, and whatever your [scripts](/dynotch-command/) say.
 
 To see one without waiting for it, point at it in <Path to="Settings → Live Activities" /> and it plays in the model notch at the top of the page. The **Preview** tile shows a sample in the real notch.
 
@@ -63,33 +152,9 @@ While the mic or a camera is in use, or something fills the screen, like a slide
 
 | Notice | While it's quiet |
 |---|---|
-| Notifications, script notices, downloads, screenshots, updates | Wait, with a count at the end of the right ear |
+| Notifications, script notices, downloads, screenshots, updates | Wait. With **Icon and figure**, a count at the end of the right ear says how many |
 | Song titles, charging, the weather, a Focus changing, a device connecting | Go unshown, since they'd be out of date by then |
 | Muting the mic, volume and brightness, what you did yourself, a timer ending, low battery, login codes | Show as usual |
 | A meeting about to start | Shows, without its name |
 
 When it's over, one or two show in turn, and more come as one notice, with **See Them** opening [Recent](/glance/#recent). A peek stays hidden if a Focus has come on or a display is mirrored by then. Turn off **Quiet on calls** or **Quiet in full screen** in <Path to="Settings → Live Activities → Options" />.
-
-## Two at once
-
-A second activity keeps a small glyph at the end of the right ear while another takes the notch: a recording's red dot, how many tool calls are waiting, the mute badge, how many notices are waiting, a script's, a timer's or a download's ring, a CI run, Keep Awake's cup, the Focus that's on, or the album art.
-
-<Shots min={320}>
-  <Shot name="20-closed-timer-and-music" alt="A timer in the closed notch with the album art as a small glyph at the end of the right ear." caption="A timer, with the music as a glyph" />
-  <Shot name="42-closed-two-countdowns" alt="The Tea timer with a second timer's ring at the end of the right ear." caption="Two named timers" />
-  <Shot name="62-closed-download-and-music" alt="A download's ring with the album art as a glyph." caption="A download, with the music as a glyph" />
-  <Shot name="71-closed-music-and-focus" alt="Music in the closed notch with the Work Focus symbol as a glyph." caption="Music, with a Focus as a glyph" />
-</Shots>
-
-The main activity follows this order, and the first that applies takes the notch:
-
-1. Notices
-2. A recording
-3. The song title
-4. A script's progress
-5. The timer that ends soonest
-6. A CI run
-7. A download
-8. Music
-
-Turn **Two at once** off in <Path to="Settings → Live Activities → Options" /> to show only the main one. A status like the mute badge or your Focus's symbol then shows only when nothing else does. A recording's red dot stays beside a notice all the same.
