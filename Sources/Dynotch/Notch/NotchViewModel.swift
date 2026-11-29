@@ -519,6 +519,9 @@ final class NotchViewModel: ObservableObject {
             var width = closed.width + GlanceContent.earWidth * 2
             // A command shows whole, so the more room it has the fewer lines it takes.
             if case .approval = content { width = max(width, ApprovalGlance.width) }
+            // The recent list is as wide as the open notch. Its Recent button sits at the end of Live's
+            // header, so the list lands under the pointer rather than leaving it out to the side.
+            if case .recent = content { width = settings.openWidth }
             // Never narrower than the closed notch it grew from, a wide notification's most of all: a
             // pointer resting on that one's edge would be outside its glance, and the two would trade places.
             width = max(width, closedLayout.totalWidth + 14)
