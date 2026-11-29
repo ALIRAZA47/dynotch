@@ -1,42 +1,65 @@
 ---
 title: Control
-description: Toggles, sliders, batteries and the system at a glance.
+description: Toggles, sliders, one-tap actions and your batteries, laid out like Control Center.
 open:
   label: Open Control
   href: dynotch://open?tab=stats
 ---
 
-<Shot name="15-open-control" eager alt="The Control tab: six toggle tiles, Display and Sound sliders with an output menu, and a card of battery rings over CPU, memory and download speed." />
+Control is laid out like Control Center: four toggle tiles, sliders for the display and the sound, a row of one-tap actions, and your batteries at the foot. Beside the camera is the Mac's battery and whether it's charging, plugged in or how long it has left. A Mac without a battery shows the processor and memory there instead.
+
+<Shot name="o-control" eager alt="The Control section: Dark Mode, Keep Awake, Mute Mic and Focus tiles, Display and Sound sliders with an AirPods Pro output menu, Color Picker, Capture, AirPlay and Sleep Display actions, and battery chips with three paired devices to connect." />
 
 ## Toggles
 
 | Tile | What it does |
 |---|---|
-| Dark | Flips Dark Mode |
-| Awake | Keeps the display awake. Right-click it for 30 minutes, 1, 2 or 4 hours, or until turned off |
-| Mute mic | Mutes the microphone in every app |
-| Color | Picks a color from the screen and copies its hex code |
-| Capture | Starts Dynotch's own [capture](/capture/) |
-| Sleep | Sleeps the display |
+| Dark Mode | Turns Dark Mode on or off |
+| Keep Awake | Keeps the display awake. Right-click it for 30 minutes, 1, 2 or 4 hours, or until turned off |
+| Mute Mic | Mutes the microphone in every app. It's dimmed with no mic. See [Microphone](/microphone/) |
+| Focus | Starts or pauses a focus session of the [Pomodoro timer](/focus/), and shows the time left |
 
-While Keep Awake is on, a cup shows at the end of the closed notch's right ear, and the tile says when it ends. From the [command field](/command-field/), `awake 2h` or `awake until 5pm` does the same.
+A tile that's on has its symbol on the accent, and says what it's set to underneath, like **Until 4:47** or **18:24 left**.
 
-The Dark tile needs permission to automate System Events. macOS asks the first time.
+<Shot name="o-control-awake" alt="The Control section with Keep Awake on until 04:47, the mic muted and a focus session running, each with its symbol on the accent." />
+
+Dark Mode needs permission to automate System Events. macOS asks the first time.
+
+While Keep Awake is on, a white dot shows beside the camera, or a cup at the end of the right ear with **Closed notch shows** set to **Icon and figure**. When a set time runs out, a notice says Keep Awake is off. From the [command field](/command-field/), `awake 2h` or `awake until 5pm` does the same.
 
 ## Display and sound
 
-Wide sliders set the built-in display's brightness and the volume, each with its percentage. The volume has a mute button, and under it a menu of the Mac's outputs.
+Thick sliders set the built-in display's brightness and the volume. Drag along one or click anywhere on it, and its level shows beside it.
 
-The brightness slider uses a private framework, so it isn't shown on a Mac where that's unavailable.
+- **Sound** has a mute button, where the output can be muted, and a menu of the Mac's outputs. See [Audio and keys](/audio-keys/#outputs).
+- **Display** uses a private framework, DisplayServices. Where that can't set the display, the slider stays, dimmed, with a dash for its level.
+
+## Actions
+
+| Action | What it does |
+|---|---|
+| Color Picker | Picks a color anywhere on screen and copies its hex code |
+| Capture | Closes the notch and starts Dynotch's own [capture](/capture/) |
+| AirPlay | Lists AirPlay speakers and TVs to play through |
+| Sleep Display | Sleeps the display |
 
 ## Batteries
 
-Rings show the Mac, AirPods (each bud and the case), keyboards, mice and more. Paired devices that aren't connected are listed underneath, headphones first, each with a **Connect** button. The card scrolls when there are more than fit. Right-click a connected device to disconnect it.
+A chip for the Mac and each connected Bluetooth device, with a small battery and its level. It turns red at 20% and under, and a bolt shows while charging. Point at an AirPods' chip for each bud and the case.
 
-<Shot name="91-open-control-bluetooth" alt="The batteries card with Beats Studio Pro connecting, and Kitchen Speaker not in range with a Retry button." />
+Paired devices that aren't connected come after, headphones first. Click one to connect it, and **Retry** if that failed. Right-click a connected device to disconnect it. The chips scroll when there are more than fit, and they need the Bluetooth permission.
+
+<Shots min={320}>
+  <Shot name="91-open-control-bluetooth" alt="The batteries with Beats Studio Pro connecting, Kitchen Speaker not in range with Retry, and Magic Mouse with Connect." caption="Connecting" />
+  <Shot name="o-control-low-battery" alt="The batteries with a Magic Keyboard at 9% in red." caption="Low" />
+</Shots>
 
 ## The system line
 
-CPU, memory and download speed run along the bottom of the batteries card. Point at it for disk space and the upload speed. It only samples while the tab is open.
+CPU, memory and the download speed sit across from **Batteries**. Point at them for the memory in use, free disk space and the upload speed. They're only read while the section is open.
 
-<Note>This tab used to be called Stats. Links and scripts still call it `stats`, so `dynotch open stats` opens it.</Note>
+## In a short notch
+
+The tiles and sliders get smaller as the notch gets shorter, and below the smallest height Settings allows, the batteries and then the actions give way. The command field still reaches every action.
+
+<Note>Links and scripts call this section `stats`, from when it was called Stats, so `dynotch open stats` opens it.</Note>

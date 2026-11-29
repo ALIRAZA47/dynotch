@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 // Renders the screenshots these docs use from the app itself, so they can't drift from it.
 //
-//   npm run screens                   the app in ../build, else ../.build/debug/Dynotch
-//   npm run screens -- /path/Dynotch  any other binary
+//   npm run screens                   the app in ../.build/debug/Dynotch
+//   npm run screens -- /path/Dynotch  any other debug binary
 //
-// `Dynotch --snapshot` draws each scene with sample data, so nothing of your own shows up.
-// A bundled app is better than a bare binary: the About page reads its version from the bundle.
+// `Dynotch --snapshot` draws each scene with sample data, so nothing of your own shows up. It's only
+// in debug builds: run `swift build` first. A bare binary has no bundle, so the About page says 1.0.
 // Run it before about 21:40. The sample events sit 12 and 140 minutes after the time you run it,
 // and later than that they roll over to tomorrow, which changes the calendar scenes.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,184 +20,149 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '../..');
 const output = resolve(here, '../public/screens');
 const manifest = resolve(here, '../src/data/screens.json');
+const docs = resolve(here, '../src/content/docs');
 
 // The widest a stored image gets. Renders are at 2x, so this is 800 points.
 const maxWidth = 1600;
 
-// The closed notch and the glance sit at the top of a wide scene: these keep that part, centered
-// on the camera, so they read at the width of a page.
-const closed = { left: 334, top: 0, width: 900, height: 190 };
-const glance = { left: 284, top: 0, width: 1000, height: 300 };
+// Scenes are 2040 × 1220 at 2x, with the camera at x = 1020. The closed notch and the glance sit at
+// the top: these keep that part, centered on the camera, so they read at the width of a page.
+const closed = { left: 570, top: 0, width: 900, height: 190 };
+const glance = { left: 520, top: 0, width: 1000, height: 300 };
+// The open notch is 1440 wide at the default size; it keeps 80 either side and goes down as far
+// as the panel and its section buttons do (see `openCrop`).
+const openLeft = 220;
+const openWidth = 1600;
 
-const scenes = {
+// The home page's own pictures. Everything else comes from the pages.
+const fixed = {
   // The three cards on the home page, cropped alike so the notch sits the same way in each.
-  'card-closed': { from: '05-closed-timer', crop: { left: 334, top: 0, width: 900, height: 335 } },
-  'card-glance': { from: 'glance-1-music', crop: { left: 234, top: 0, width: 1100, height: 409 } },
-  'card-open': { from: '10-open-nook', crop: { left: 64, top: 0, width: 1440, height: 536 } },
-
-  // The stage on the home page.
-  '10-open-nook': null,
-  '12-open-tray': null,
-  '14-open-focus': null,
-  '15-open-control': null,
-  '03-closed-music': null,
-  'glance-1-music': null,
-
-  // Live activities
-  '03-closed-music-crop': { from: '03-closed-music', crop: closed },
-  '04-closed-track-peek': closed,
-  '05-closed-timer': closed,
-  '06-closed-volume': closed,
-  '07-closed-charging': closed,
-  '08-closed-event': closed,
-  '09-closed-notification': closed,
-  '09-closed-notification-private': closed,
-  '09-closed-notification-other-app': closed,
-  '20-closed-timer-and-music': closed,
-  '23-closed-event-and-timer': closed,
-  '30-closed-muted': closed,
-  '31-closed-music-muted': closed,
-  '32-closed-mute-notice': closed,
-  '33-closed-on-air-camera': closed,
-  '34-closed-on-air-mic-muted': closed,
-  '40-closed-countdown': closed,
-  '42-closed-two-countdowns': closed,
-  '44-closed-stopwatch-and-music': closed,
-  '45-closed-timer-done': closed,
-  '51-closed-long-message': closed,
-  '60-closed-download': closed,
-  '61-closed-download-size': closed,
-  '62-closed-download-and-music': closed,
-  '64-closed-downloaded': closed,
+  'card-closed': { from: '03-closed-music', crop: { left: 570, top: 0, width: 900, height: 335 } },
+  'card-glance': { from: 'o-glance-music', crop: { left: 470, top: 0, width: 1100, height: 409 } },
+  'card-open': { from: 'o-live', crop: { left: 300, top: 0, width: 1440, height: 536 } },
+  // The stage on the home page: each state over the same box, so one grows out of the other.
+  'stage-closed': { from: '03-closed-music', crop: { left: 220, top: 0, width: 1600, height: 900 } },
+  'stage-glance': { from: 'o-glance-music', crop: { left: 220, top: 0, width: 1600, height: 900 } },
+  'stage-live': { from: 'o-live', crop: { left: 220, top: 0, width: 1600, height: 900 } },
+  'stage-music': { from: 'o-music', crop: { left: 220, top: 0, width: 1600, height: 900 } },
+  'stage-tray': { from: 'o-tray-dark', crop: { left: 220, top: 0, width: 1600, height: 900 } },
+  'stage-control': { from: 'o-control', crop: { left: 220, top: 0, width: 1600, height: 900 } },
+  // The command field and a script's notice, further down the home page.
+  'o-command-tea-dark': null,
   '65-closed-script-notice': closed,
-  '70-closed-focus': closed,
-  '71-closed-music-and-focus': closed,
-  '72-closed-focus-on': closed,
-  '73-closed-focus-off': closed,
-  '90-closed-screenshot': closed,
-  '95-closed-rain': closed,
-
-  // Displays without a camera notch
-  '25-virtual-notch-idle': closed,
-  '26-virtual-notch-music': closed,
-  '27-line-idle': closed,
-  '28-line-hover': closed,
-  '29-line-music': closed,
-
-  // Glance
-  'glance-1-music-crop': { from: 'glance-1-music', crop: glance },
-  'glance-2-pomodoro': glance,
-  'glance-3-countdown': glance,
-  'glance-4-event': glance,
-  'glance-5-download': glance,
-  'glance-6-message': glance,
-  'glance-7-stopwatch': glance,
-  'glance-8-today': glance,
-
-  // Command field
-  'command-1-empty': null,
-  'command-2-timer': null,
-  'command-3-sum': null,
-  'command-4-reminder': null,
-  'command-5-toggle': null,
-
-  // Nook
-  '11-open-nook-empty': null,
-  '81-open-nook-outputs': null,
-  '84-open-nook-live-levels': null,
-  '93-open-nook-weather-notes': null,
-  '96-open-nook-timer-toggles': null,
-  '98-open-nook-shortcuts-calendar': null,
-  'widget-mirror': null,
-  'widget-notes': null,
-  'widget-shortcuts': null,
-
-  // Tray
-  '13-open-tray-dropping': null,
-  '92-open-tray-selected': null,
-
-  // Focus
-  '14-open-focus-notes': null,
-  '97-open-focus-busy': null,
-
-  // Control
-  '91-open-control-bluetooth': null,
-
-  // Appearance
-  '16-open-nook-glass': null,
-  '17-open-focus-glass': null,
-  '18-open-control-pink-round': null,
-  '19-open-tray-teal-square': null,
-  'accent-blue-control': null,
-  'accent-green-control': null,
-  'accent-orange-control': null,
-  'accent-red-control': null,
-  'accent-yellow-control': null,
-  'accent-graphite-control': null,
-
-  // Capture
-  'capture-1-selection': null,
-  'capture-2-editor-dark': null,
-  'capture-4-pinned-dark': null,
-
-  // Settings, in both appearances
-  'settings-1-general-dark': null,
-  'settings-1-general-light': null,
-  'settings-2-appearance-dark': null,
-  'settings-2-appearance-light': null,
-  'settings-3-activities-dark': null,
-  'settings-3-activities-light': null,
-  'settings-4-nook-dark': null,
-  'settings-4-nook-light': null,
-  'settings-5-tray-dark': null,
-  'settings-5-tray-light': null,
-  'settings-6-focus-dark': null,
-  'settings-6-focus-light': null,
-  'settings-7-permissions-dark': null,
-  'settings-7-permissions-light': null,
-  'settings-8-about-dark': null,
-  'settings-8-about-light': null,
-  'settings-profiles-dark': null,
-
-  // Welcome tour
-  'welcome-1-notch-dark': null,
-  'welcome-1-notch-light': null,
-  'welcome-2-highlights-dark': null,
-  'welcome-2-highlights-light': null,
-  'welcome-3-permissions-dark': null,
-  'welcome-3-permissions-light': null,
-  'welcome-4-done-dark': null,
-  'welcome-4-done-light': null,
 };
 
-const binary =
-  process.argv[2] ??
-  [join(repo, 'build/Dynotch.app/Contents/MacOS/Dynotch'), join(repo, '.build/debug/Dynotch')].find(existsSync);
+// The pages name the pictures they show: every <Shot name="…"> in src/content/docs. A name ending
+// in -figure is that scene with Settings › Appearance › Closed notch shows set to Icon and figure,
+// as the closed notch was before 2.0. A themed shot uses both of its -dark and -light renders.
+// Closed-notch and glance scenes are cropped to the notch.
+const used = new Set();
+for (const file of readdirSync(docs).filter((name) => name.endsWith('.mdx'))) {
+  const text = readFileSync(join(docs, file), 'utf8');
+  for (const [, tag] of text.matchAll(/<Shot\b([^>]*?)\/?>/g)) {
+    const name = tag.match(/\bname="([^"]+)"/)?.[1];
+    if (!name) continue;
+    if (/\bthemed\b/.test(tag)) {
+      used.add(`${name}-dark`);
+      used.add(`${name}-light`);
+    } else {
+      used.add(name);
+    }
+  }
+}
 
-if (!binary || !existsSync(binary)) {
-  console.error('No Dynotch to render with. Run `swift build` first, or pass a binary.');
+const cropFor = (scene) =>
+  /(^|-)closed-|^\d+-virtual-notch|^\d+-line-/.test(scene) ? closed : /glance/.test(scene) ? 'glance' : null;
+
+const scenes = {};
+for (const [name, entry] of Object.entries(fixed)) {
+  scenes[name] = entry && 'from' in entry ? entry : { from: name, crop: entry };
+}
+for (const name of used) {
+  if (name in scenes) continue;
+  const scene = name.replace(/-figure$/, '');
+  scenes[name] = { from: scene, crop: cropFor(scene), figure: name.endsWith('-figure') };
+}
+
+// Glances come in many widths, so each is measured: the black panel hanging from the camera, from
+// its widest row to the last row that's mostly black, with 60 either side and 40 under it. Never
+// narrower than the old fixed box, so small glances still read at the same scale.
+async function glanceCrop(source) {
+  const { data, info } = await sharp(source).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width, height, channels } = info;
+  const dark = (x, y) => {
+    const i = (y * width + x) * channels;
+    return data[i] < 30 && data[i + 1] < 30 && data[i + 2] < 30;
+  };
+  let left = width, right = 0, bottom = 0;
+  for (let y = 4; y < Math.min(height, 900); y++) {
+    let count = 0, first = -1, last = -1;
+    for (let x = 0; x < width; x++) {
+      if (dark(x, y)) { count++; if (first < 0) first = x; last = x; }
+    }
+    if (count > 300) { left = Math.min(left, first); right = Math.max(right, last); bottom = y; }
+  }
+  if (!bottom) return glance;
+  const center = 1020;
+  const half = Math.max(glance.width / 2, center - left + 60, right - center + 60);
+  const x = Math.max(0, Math.round(center - half));
+  return { left: x, top: 0, width: Math.min(width - x, Math.round(half * 2)), height: Math.min(height, bottom + 41) };
+}
+
+// How far down an open scene's panel and section buttons reach: the last row with a run of the
+// panel's flat, grey pixels across the middle. The desktop below is a colored gradient.
+async function openCrop(source) {
+  const { data, info } = await sharp(source).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width, height, channels } = info;
+  for (let y = height - 1; y > 0; y--) {
+    let flat = 0;
+    for (let x = 300; x < width - 300; x += 2) {
+      const i = (y * width + x) * channels;
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      if (Math.max(r, g, b) - Math.min(r, g, b) < 10) flat++;
+    }
+    if (flat > 150) return { left: openLeft, top: 0, width: openWidth, height: Math.min(height, y + 1 + 40) };
+  }
+  return null;
+}
+
+const binary = process.argv[2] ?? join(repo, '.build/debug/Dynotch');
+if (!existsSync(binary)) {
+  console.error('No Dynotch to render with. Run `swift build` first, or pass a debug binary.');
   process.exit(1);
 }
 
-const sourceOf = (name, entry) => entry?.from ?? name;
-const cropOf = (entry) => entry?.crop ?? (entry?.from ? null : entry);
-
 const rendered = mkdtempSync(join(tmpdir(), 'dynotch-screens-'));
+const renderedFigure = join(rendered, 'figure');
 try {
-  const wanted = [...new Set(Object.entries(scenes).map(([name, entry]) => sourceOf(name, entry)))];
-  console.log(`Rendering ${wanted.length} scenes with ${binary}`);
-  execFileSync(binary, ['--snapshot', rendered, '--only', wanted.join(',')], { stdio: ['ignore', 'ignore', 'inherit'] });
+  const entries = Object.values(scenes);
+  // A page's scrolled renders, like settings-4-nook-dark-4, come from asking for the page itself.
+  const asked = (entry) => entry.from.replace(/-(\d|end)$/, '');
+  const plain = [...new Set(entries.filter((entry) => !entry.figure).map(asked))];
+  const figure = [...new Set(entries.filter((entry) => entry.figure).map(asked))];
+  console.log(`Rendering ${plain.length + figure.length} scenes with ${binary}`);
+  execFileSync(binary, ['--snapshot', rendered, '--only', plain.join(',')], { stdio: ['ignore', 'ignore', 'inherit'] });
+  if (figure.length) {
+    execFileSync(binary, ['--snapshot', renderedFigure, '--only', figure.join(','), '--closed-shows', 'activities'],
+                 { stdio: ['ignore', 'ignore', 'inherit'] });
+  }
 
   rmSync(output, { recursive: true, force: true });
   mkdirSync(output, { recursive: true });
 
   const sizes = {};
-  for (const [name, entry] of Object.entries(scenes)) {
-    const source = join(rendered, `${sourceOf(name, entry)}.png`);
-    const crop = cropOf(entry);
+  for (const [name, entry] of Object.entries(scenes).sort(([a], [b]) => a.localeCompare(b))) {
+    const source = join(entry.figure ? renderedFigure : rendered, `${entry.from}.png`);
+    if (!existsSync(source)) throw new Error(`The app drew no scene called ${entry.from}, which ${name} needs.`);
+    const meta = await sharp(source).metadata();
+    // An open scene at the usual size, with no crop of its own: just the panel and its buttons.
+    // Scenes that move the buttons out to the sides keep their whole width.
+    const isOpenScene = !entry.crop && meta.width === 2040 && meta.height === 1220 && !/^o-place-/.test(entry.from);
+    const crop =
+      entry.crop === 'glance' ? await glanceCrop(source) : entry.crop ?? (isOpenScene ? await openCrop(source) : null);
     let image = sharp(source);
     if (crop) image = image.extract(crop);
-    const { width } = crop ?? (await sharp(source).metadata());
+    const { width } = crop ?? meta;
     if (width > maxWidth) image = image.resize({ width: maxWidth });
     const file = join(output, `${name}.webp`);
     const info = await image.webp({ quality: 90, effort: 6 }).toFile(file);

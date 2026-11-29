@@ -14,7 +14,7 @@ Dynotch has no account, no analytics and no server of its own. It runs on your M
 | Installing an update | GitHub | Downloads the release's zip, when you click **Install and Relaunch** |
 | Weather | `api.open-meteo.com` | The coordinates of your city, or of your Mac with **Use my location** on, rounded to about a kilometer |
 | Finding a city | `geocoding-api.open-meteo.com` | What you type in the city search, and your system's language |
-| Naming your town | Apple | With **Use my location** on: where your Mac is, to find the town's name for the widget |
+| Naming your town | Apple | With **Use my location** on: where your Mac is, to find the town's name for the Weather widget |
 | Artwork from Spotify | Spotify's image servers | Asks for the link Spotify gave it |
 | Artwork from Apple Music | `itunes.apple.com` and Apple's image servers | For a track with no artwork of its own: the artist and album, or the title if it has no album, to find it |
 | [CI](/ci/), once you've used `dynotch ci` | GitHub, through your own `gh` command and its login | The repository and branch being followed, and a search for pull requests waiting for your review |
@@ -48,11 +48,11 @@ Each song is asked about once while Dynotch runs. It's asked again if an answer 
 **Keep clipboard history** is off until you turn it on. While it's off, Dynotch doesn't look at the clipboard at all. With it on:
 
 - What you copy stays in memory, and it's gone when Dynotch quits or you turn this off. Only what you pin is saved.
-- Files, images, anything an app marks as a password or as temporary, copies made with a password manager in front, and what arrives through Universal Clipboard are left out, and that's decided without reading what was copied. [Here's the whole list](/tray/#whats-kept).
+- Files, images, anything an app marks as a password or as temporary, copies made with a password manager in front, and what arrives through Universal Clipboard are left out, and that's decided without reading what was copied. [Here's the whole list](/clipboard/#whats-kept).
 - What you copied never goes in a log, a notice or the Recent list. Copying a clip back only says **Copied**, and clips only show in the command field on a line that starts with `clip`.
 - Nothing leaves your Mac.
 
-macOS may ask before Dynotch reads what another app copied. See [If macOS asks](/tray/#if-macos-asks).
+macOS may ask before Dynotch reads what another app copied. See [If macOS refuses](/clipboard/#if-macos-refuses).
 
 ## Images
 
@@ -68,7 +68,8 @@ Dynotch reads Notification Center's database, opened read-only. It shows a notif
 
 ## Camera and microphone
 
-- **Mirror** turns the camera on only when you click it, and it stops when the widget leaves the screen.
+Dynotch never turns on the camera.
+
 - **Live equalizer** listens to Music or Spotify only while it plays and some bars are on screen, and nothing is recorded.
 - The **on-air ring** shows when a camera or the mic is in use. It reads that state, not what they capture.
 - A [recording](/capture/#recording) of a region has no sound of any kind, and doesn't use the microphone.
@@ -79,7 +80,7 @@ Peeks stay hidden while a Focus is on and while a display is mirrored. Dynotch c
 
 ## Security
 
-- The app is signed with the hardened runtime, which keeps other processes from loading code into it. `Support/Dynotch.entitlements` lists what it may still reach: the camera, location, calendars and Apple events.
+- The app is signed with the hardened runtime, which keeps other processes from loading code into it. `Support/Dynotch.entitlements` lists what it may still reach: location, calendars and Apple events.
 - Downloaded updates are checked against the certificate of the copy you have.
 - `dynotch://` links can only do what you could see and undo. See [What links can't do](/links/#what-links-cant-do).
 - The socket behind [`dynotch progress`](/dynotch-command/#how-it-talks-to-the-app) and the Claude Code hooks is a Unix domain socket in a folder only your user can open, never a network port, and Dynotch checks who's on the other end of each connection. Nothing sent to it can run anything.

@@ -1,18 +1,22 @@
 ---
 title: Focus
-description: A Pomodoro timer, named timers, your reminders and your notes.
+description: A Pomodoro timer, your week's focus, named timers, a stopwatch and your reminders.
 open:
   label: Open Focus
   href: dynotch://open?tab=focus
 ---
 
-The Focus tab has two cards. The first holds the Pomodoro timer and the named timers. The second switches between Reminders and Notes.
+The Focus section has the Pomodoro timer on the left as one large figure, with this week's focus beside it when there's room. On the right, as rows, are your named timers, the stopwatch and your open reminders. Your notes have a section of their own now: see [Notes](/notes/).
 
-<Shot name="14-open-focus" eager alt="The Focus tab: a Pomodoro dial at 18:24, three timers and a stopwatch, and a list of reminders." />
+<Shot name="o-focus-1" themed eager alt="The Focus section: the Pomodoro at 14:12 in round 3 of 4 with bars for this week beside it, and rows for two running timers, a paused one and the stopwatch, with Reminders · 3 under them." />
+
+Beside the camera it shows today's sessions and minutes, or this week's sessions before the day's first. The section button shows the Pomodoro's time once it has started, or else the first named timer's.
 
 ## The Pomodoro timer
 
-Focus for a while, take a short break, and after a few sessions take a long one. The dial shows where you are, with the session's dots under the time. The buttons under it reset, start or pause, and skip to the next phase.
+Focus for a while, take a short break, and after a few sessions take a long one. Over the figure, small capitals say where you are, like **ROUND 3 OF 4 · FOCUS** or **SHORT BREAK · 2 OF 4 DONE**. Under it is a segment for each focus session of the round: the ones done are filled, and the one under way fills in the accent.
+
+The buttons at the foot are **Start** (**Pause** while it runs, **Resume** part way through), **Reset**, and **Skip** to the next phase.
 
 The rhythm is yours to change in <Path to="Settings → Focus Timer" />:
 
@@ -25,11 +29,15 @@ The rhythm is yours to change in <Path to="Settings → Focus Timer" />:
 | Auto-start | Starts the next phase by itself | Off |
 | Sound | Plays a sound when a phase or a named timer ends | On |
 
-<Shot name="settings-6-focus" themed alt="The Focus Timer page of Dynotch's Settings, with dials for each duration and switches for Auto-start and Sound." />
+A new duration waits for the next phase if the current one has already started.
 
-### History
+<Shot name="settings-6-focus" themed alt="The Focus Timer page of Dynotch's Settings: minus and plus buttons for each duration, a round of 2 h 10 min, switches for Auto-start and Sound, and the Turn on a Focus pickers." />
 
-Each focus session you finish is kept. Once there's one this week, the top of the second card shows your sessions and minutes for today and the week, with a bar for each day of the week and today's in the Pomodoro's color. The bars stay when the card shows your notes, if there's room, and a narrow notch keeps only those. Hold the pointer on them to read it all.
+### Your week
+
+Each focus session you finish is kept. Once there's one this week, **THIS WEEK** shows a bar for each day, today's in the accent, with the days' letters under them. A long figure, like an hour's session, takes the room the bars would have. Hold the pointer on them for today's and the week's sessions and minutes.
+
+<Shot name="o-focus-7-hours" alt="The Focus section in a narrower notch with the Pomodoro at 1:59:59, taking the room the week's bars would have." />
 
 A session counts when it reaches zero. Skipping one or resetting it doesn't count. One that ran out while the Mac was asleep counts in full.
 
@@ -46,9 +54,13 @@ macOS doesn't let apps turn a Focus on, but a Shortcut can. Make one with a **Se
 
 They run one after another, in order, so a quick skip can't set them against each other. If Dynotch quits during a session, the end doesn't run, so a Focus stays on. A [timer link](/links/#timer) starts and ends sessions too, and runs them the same way.
 
+While a Focus is on, its symbol and name show beside the camera, next to **New timer**.
+
+<Shot name="o-focus-6-busy" alt="The Focus section with the Work Focus shown beside the camera and five named timers in rows." />
+
 ## Named timers
 
-Beside the Pomodoro, type a name and a time to start a timer:
+Click **New timer** beside the camera, or type in the [command field](/command-field/), and give a name and a time:
 
 | Type | For |
 |---|---|
@@ -57,39 +69,23 @@ Beside the Pomodoro, type a name and a time to start a timer:
 | `nap 1h30` | An hour and a half |
 | `laundry 45` | 45 minutes: a number on its own is minutes |
 
-Pause, resume or cancel each one. The closed notch shows the timer that ends soonest, the Pomodoro included, with the next one as a glyph beside it. At zero there's a notice and a sound.
+Each timer is a row with the time left, its name, and when it ends, or that it's paused. Its buttons pause or resume it and cancel it. When they show is up to **Row actions** in <Path to="Settings → Appearance" />: see [Appearance](/appearance/). At zero there's a notice and a sound.
 
-<Shot name="40-closed-countdown" alt="The closed notch counting down Tea at 3:41." />
+With the notch closed, a running timer is a white dot beside the camera. With **Closed notch shows** set to **Icon and figure**, the closed notch counts down the timer that ends soonest, the Pomodoro included. See [Live activities](/live-activities/).
+
+<Shot name="40-closed-countdown-figure" alt="The closed notch, set to Icon and figure, counting down Tea at 3:41." />
 
 ## The stopwatch
 
-The stopwatch sits under the timers, and shows in the closed notch while it runs.
+The stopwatch is the last of the rows. Its buttons start, pause and resume it, and reset it once it has run.
 
 ## Reminders
 
-The second card lists your Reminders. Check them off, or add a new one at the bottom. It needs the Reminders permission.
+Under the timers, **REMINDERS** lists your open reminders from the Reminders app, the soonest due first. Each row says when it's due, and an overdue one takes the accent. Its **Done** button checks it off. The **+** beside the heading starts a reminder in the command field, as `remind Call Sam 5pm` does.
 
-<Shot name="97-open-focus-busy" alt="The Focus tab with four timers, and reminders including one overdue and one with a long title." />
-
-## Notes
-
-Switch the second card to **Notes** for several notes with Markdown checklists. Click a box to tick it, and Return continues the list.
-
-<Shot name="14-open-focus-notes" alt="The Focus tab with a note called Weekend, a checklist with one item ticked off." />
-
-Each note is saved as a `.md` file named after its first line. Choose where they live in <Path to="Settings → Nook & Widgets → Notes" />:
-
-- **Use iCloud Drive** keeps them in a **Dynotch Notes** folder, so they sync to your other Macs.
-- **Choose Folder…** puts them anywhere you like.
-- **Use Dynotch's Folder** goes back to `~/Library/Application Support/Dynotch/Notes`.
-
-Changes made on disk show up right away.
-
-Leaving Dynotch's own folder takes your notes along. Any other folder keeps its notes, because it may hold other Markdown of yours, or be in iCloud Drive for your other Macs. So the next folder starts without them, and the Notes card says where they stayed: **Switch Back** returns to that folder, and **Bring Them Here** moves them over.
-
-<Note warn>Bringing notes out of iCloud Drive takes them off your other Macs.</Note>
+This needs the Reminders permission. Until you give it, the section offers **Allow Reminders**.
 
 ## From elsewhere
 
 - `dynotch timer start` runs the Pomodoro from a script. See [The dynotch command](/dynotch-command/#timer).
-- The [command field](/command-field/) starts timers and adds notes and reminders from anywhere.
+- The [command field](/command-field/) starts timers and adds reminders from anywhere.

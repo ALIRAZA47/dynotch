@@ -98,7 +98,8 @@ enum SnapshotRenderer {
         only.isEmpty || only.contains { name.hasPrefix($0) }
     }
 
-    static func render(into folder: URL, only prefixes: [String] = []) {
+    /// `closedShows` sets what the closed notch shows for every scene; without it, the default.
+    static func render(into folder: URL, only prefixes: [String] = [], closedShows: ClosedNotchShows? = nil) {
         #if DEBUG
         NotchAccent.checkContrast()
         #endif
@@ -107,6 +108,7 @@ enum SnapshotRenderer {
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         PowerMonitor.shared.start()
         loadSamples(in: folder)
+        if let closedShows { AppSettings.shared.closedNotchShows = closedShows }
         // Before a settings page can read anything of the real home folder.
         let setupHome = FileManager.default.temporaryDirectory.appendingPathComponent("dynotch-snapshot-home-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: setupHome) }

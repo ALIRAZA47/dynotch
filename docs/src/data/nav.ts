@@ -4,7 +4,7 @@ export interface NavGroup {
   title: string;
   /** The color of the matching badge in the app's Settings sidebar. */
   tint: string;
-  icon: 'start' | 'notch' | 'features' | 'brush' | 'terminal' | 'book';
+  icon: 'start' | 'notch' | 'sections' | 'features' | 'brush' | 'terminal' | 'book';
   /** One line for the list of sections on a phone. */
   summary: string;
   /** Page slugs, in reading order. */
@@ -23,15 +23,22 @@ export const nav: NavGroup[] = [
     title: 'The notch',
     tint: '#9975FF',
     icon: 'notch',
-    summary: 'Live activities, the glance, the four tabs',
-    pages: ['live-activities', 'glance', 'command-field', 'nook', 'tray', 'focus', 'control'],
+    summary: 'The closed notch, Live, the glance and the command field',
+    pages: ['live-activities', 'live', 'glance', 'command-field'],
+  },
+  {
+    title: 'Sections',
+    tint: '#2A62F5',
+    icon: 'sections',
+    summary: 'Music, Tray, Focus, Control and the rest',
+    pages: ['music', 'tray', 'clipboard', 'focus', 'notes', 'calendar', 'control', 'widgets'],
   },
   {
     title: 'Features',
     tint: '#FF8F3D',
     icon: 'features',
     summary: 'Capture, notifications, the microphone',
-    pages: ['capture', 'notifications', 'microphone', 'downloads', 'calendar-weather', 'audio-keys'],
+    pages: ['capture', 'notifications', 'microphone', 'downloads', 'audio-keys'],
   },
   {
     title: 'Make it yours',

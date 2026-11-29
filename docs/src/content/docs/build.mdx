@@ -3,7 +3,7 @@ title: Build from source
 description: A native SwiftUI and AppKit app, with no third-party dependencies.
 ---
 
-You need a Swift toolchain with the macOS 26 SDK or newer: Xcode, or the Command Line Tools (`xcode-select --install`). Dynotch itself runs on macOS 14 or later. The newer SDK is what the Glass material compiles against.
+You need a Swift toolchain with the macOS 26 SDK or newer: Xcode, or the Command Line Tools (`xcode-select --install`). Dynotch itself runs on macOS 14 or later. The newer SDK is what Translate and Summarize compile against.
 
 ```bash
 git clone https://github.com/ALIRAZA47/dynotch.git
@@ -14,7 +14,7 @@ open build/Dynotch.app
 
 `scripts/build.sh` builds the release binaries, generates the app icon if it's missing, assembles `build/Dynotch.app` and signs it. Move the app to `/Applications` before turning on **Launch at login**.
 
-For a quick loop, `swift build` and `.build/debug/Dynotch` also work.
+For a quick loop, `swift build` and `.build/debug/Dynotch` also work, and `./scripts/test.sh` runs the tests.
 
 ## Signing
 
@@ -32,7 +32,7 @@ Without an identity, the app is signed ad hoc, which looks like a new app to mac
 
 The `dynotch` command is a binary of its own, at `Contents/Helpers/DynotchCommand`. `build.sh` signs it first, as `app.dynotch.command` and with no entitlements, then signs the app around it. macOS gives permissions to a signed identity, so nothing the command runs can use what you've allowed the app.
 
-The app is signed with the hardened runtime. `Support/Dynotch.entitlements` lists what it may still reach: the camera, location, calendars and Apple events.
+The app is signed with the hardened runtime. `Support/Dynotch.entitlements` lists what it may still reach: location, calendars and Apple events.
 
 ## Packaging a release
 
@@ -57,22 +57,28 @@ This builds and signs a release, puts `Dynotch-<version>.dmg` and a `.zip` of th
 Sources/Dynotch/
   App/            entry point, settings model, hot key, energy coordinator, helpers
   Notch/          panel, geometry, shape, pointer handling, live activities, open and closed views
+  Orbit/          the sections' rows and buttons, Live, Music, Focus, Notes, Calendar, Control, Agents, Widgets
   Media/          Now Playing service, player UI
   Lyrics/         timed lyrics from LRCLIB and the line being sung
-  Calendar/       EventKit service, calendar and reminders widgets, events as typed
-  OnDevice/       translating and summarizing on the Mac
-  Tray/           tray store, file actions, tray UI and drop zones, screenshot watcher, Quick Look
-  Capture/        freezing the displays, the overlay and editor, rendering, pinned captures
+  Calendar/       EventKit service, calendar and reminders, events as typed
   Command/        the command field and what it understands
-  Widgets/        mirror, focus timer, notes, stats, batteries, quick toggles, shortcuts, weather
+  OnDevice/       translating and summarizing on the Mac
+  Tray/           tray store, file actions, tray UI and drop zones, screenshot watcher, Quick Look, clipboard history
+  Capture/        freezing the displays, the overlay and editor, rendering, pinned captures, recording a region
+  Widgets/        focus timer, notes, system stats, batteries, quick toggles, shortcuts, weather, world clock
   HUD/            volume and brightness monitors, media-key tap
   Notifications/  Notification Center reader, settings
   Activities/     microphone and camera, downloads, Focus
+  Socket/         the local socket and what scripts report
+  Agents/         Claude Code's sessions and usage, CI, and going back to a terminal
   Profiles/       saved setups and the rules that switch them
   Settings/       settings window and permissions page
   Welcome/        the first-run welcome tour
   UI/             theme, shared components
   Debug/          snapshot renderer, energy probe, capture self-test
+Sources/DynotchCommand/  the dynotch command's own binary, which the app never links
+Sources/DynotchShared/   what the app and the command both need, with nothing that runs a command
+Tests/            the tests, run with scripts/test.sh
 Support/          Info.plist, entitlements, app icon
 scripts/          build and signing scripts, icon generator, the dynotch command and the zsh hook
 docs/             this site

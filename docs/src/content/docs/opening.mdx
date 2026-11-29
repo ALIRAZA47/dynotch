@@ -3,39 +3,54 @@ title: Opening and closing
 description: Every way in and out of the notch.
 open:
   label: Open the Notch
-  href: dynotch://open?tab=home
+  href: dynotch://open?tab=live
 ---
 
-The notch has three sizes. Closed, it blends into the camera housing and shows [live activities](/live-activities/) beside it. A [glance](/glance/) shows what's live, and the open notch has everything.
+Closed, the notch blends into the camera housing and shows [live activities](/live-activities/) beside it. Open, it starts on [Live](/live/), with the other sections a click away. In between there's the [glance](/glance/), a small look at what's live, if you want one.
 
-<Shot name="10-open-nook" eager alt="The open notch on the Nook tab, showing the music player beside the next calendar event." />
+<Shot name="o-live" eager alt="The open notch on Live, with the section title beside the camera, five rows, the command field at the foot and the section buttons under the panel." />
 
 ## Opening it
 
 | Do this | And |
 |---|---|
-| Rest the pointer on the notch | A glance grows out of it |
-| Click the notch, or the glance | The whole notch opens |
-| Swipe down on the trackpad over the notch | The whole notch opens |
-| Press <Keys k="⌃⌥N" /> | The notch opens, or closes if it's open |
-| Press <Keys k="⌃⌥K" /> | The notch opens on the [command field](/command-field/) |
+| Rest the pointer on the notch | It opens on Live, or shows a glance first if <Path to="Settings → General → Hover shows" /> says **A glance** |
+| Click the notch | It opens on Live |
+| Swipe down on the trackpad over the notch | It opens on Live |
+| Press <Keys k="⌃⌥N" /> | It opens on Live, or closes if it's open |
+| Press <Keys k="⌃⌥K" /> | It opens on the [command field](/command-field/) |
 | Drag files toward the notch | It opens on the [Tray's drop zones](/tray/) |
-| Choose **Open Notch** or **Open Tray** in the menu bar menu | The notch opens |
-| Run `dynotch open`, or open a [`dynotch://` link](/links/) | The notch opens on the tab you name |
+| Choose **Open Notch** or **Open Tray** in the menu bar menu | It opens on Live, or on the Tray |
+| Run `dynotch open`, or open a [`dynotch://` link](/links/) | It opens on the section you name, or on Live if you name none |
+
+While a notice with buttons is showing, a tool call is waiting for you, or a recording runs, the pointer or a click brings up the glance instead, since that's where the buttons, **Allow once** and **Stop** are.
+
+## What's in it
+
+The band beside the camera holds the section's title and a line about it on the left, and its buttons on the right, with **···** for **Settings…**, **Edit Layout…** and your [profiles](/profiles/). The section fills the middle, and the command field sits at the foot: click **Type a command**, or press <Keys k="⌃⌥K" />.
+
+Live grows with what's in it. The other sections take the size set in <Path to="Settings → Appearance → Open notch" />.
+
+## Moving between sections
+
+There are ten: **Live**, **Music**, **Tray**, **Focus**, **Agents**, **Control**, **Clipboard**, **Notes**, **Calendar** and **Widgets**. Their buttons sit outside the panel, under it to start with, and each shows a live figure: how many things are live, how far into the track you are, the time left on a timer, how many files are in the Tray, the Mac's battery, the next event's time, the temperature.
+
+- **Click a section's button.**
+- **Swipe two fingers sideways** over the open notch: to the left for the next section, to the right for the one before. Over the Tray's strip of files, once it runs over, the swipe scrolls the strip instead. Over the band beside the camera, it skips tracks, as it does over the closed notch. See [Audio and keys](/audio-keys/).
+- **Type a section's name** in the command field, like `tray`, `notes` or `control`.
+- **Click a row in Live** to open its section.
+
+Agents is only there while there are Claude Code sessions, and Widgets only with a widget picked. Live is always there. Turn the others off in <Path to="Settings → Sections" />, and move the buttons, or hide them, in <Path to="Settings → Appearance → Section buttons" />. See [Appearance](/appearance/).
 
 ## Closing it
 
 - **Move the pointer away.** If you opened it without the pointer, with a shortcut, the menu bar or a link, it waits until the pointer has been over it once.
 - **Click anywhere outside it.**
-- **Swipe up.** Over a list with more than it shows, the swipe scrolls the list, so on the Focus tab only the header closes it. Over the Nook's stack, the swipe turns the stack.
+- **Swipe up.** Over a list with more than it shows, the swipe scrolls the list, so on Focus only the band beside the camera closes it.
 - **Press <Keys k="⌃⌥N" /> again.**
-- **Press <Keys k="Esc" />,** whichever app you're in. While the notch is open the key is the notch's, so the app doesn't get it. A menu, a drag or AirPlay's device list still gets it first.
+- **Press <Keys k="Esc" />,** whichever app you're in. While the notch is open the key is the notch's, so the app doesn't get it. A menu, a drag or AirPlay's device list still gets it first. In the command field, the first press clears what's typed, the next leaves the field, and the one after closes the notch.
 
-## Moving between tabs
-
-The open notch has four tabs: **Nook**, **Tray**, **Focus** and **Control**. Click one, or swipe two fingers sideways over the open notch. Over the Tray's strip of files, once it runs over, the swipe scrolls the strip instead. The Nook is always there, and you can hide the others in <Path to="Settings → Nook & Widgets → Tabs" />.
-
-Over the header, the same sideways swipe skips tracks instead, as it does over the closed notch. See [Audio and keys](/audio-keys/).
+A menu, a drag out of the notch or AirPlay's device list keeps it open until it's done.
 
 ## Changing how it opens
 
@@ -43,11 +58,13 @@ All of this is in <Path to="Settings → General → Opening the notch" />.
 
 | Setting | What it does | Starts as |
 |---|---|---|
-| Hover | A glance, or the whole notch, when the pointer rests on it | On |
-| Swipe | Swipe down to open, up to close, sideways to skip a track or change tabs | On |
+| Hover | Opens the notch, or a glance, when the pointer rests on it | On |
+| Swipe | Swipe down to open, up to close, sideways to skip a track or change sections | On |
 | Keyboard shortcut | Toggles the notch with <Keys k="⌃⌥N" /> | On |
 | Haptic feedback | A tap from the trackpad when the notch responds | On |
-| Hover shows | **A glance**, or **The full notch** as Dynotch did before it had glances | A glance |
+| Hover shows | **The full notch**, or **A glance** first | The full notch |
 | Hover delay | How long the pointer rests before anything happens, from 0 to 1 second | 0.15 s |
 
-<Shot name="settings-1-general" themed alt="The General page of Dynotch's Settings, with tiles for Hover, Swipe, Keyboard shortcut and Haptic feedback, and the Hover shows and Hover delay controls." />
+**Hover shows** and **Hover delay** are there while **Hover** is on.
+
+<Shot name="settings-1-general" themed alt="The General page of Dynotch's Settings, with tiles for Hover, Swipe, Keyboard shortcut and Haptic feedback, and Hover shows set to The full notch over the Hover delay slider." />

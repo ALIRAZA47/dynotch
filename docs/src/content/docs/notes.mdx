@@ -1,0 +1,60 @@
+---
+title: Notes
+description: Several notes with Markdown checklists, saved as files as you type.
+open:
+  label: Open Notes
+  href: dynotch://open?tab=notes
+---
+
+The Notes section lists your notes on the left, newest first, and opens the one you pick on the right. Each note's first line is its title. Beside the camera it says how many notes there are and which folder they're in. Its section button shows the count.
+
+<Shot name="o-notes-1" themed eager alt="The Notes section: four notes listed on the left, Ship list open on the right as a checklist with three of five items ticked and struck through." />
+
+## The list and the note
+
+Each note in the list shows its title and the day it was made, and for a checklist how far it's got, like **3 of 5 done · Today**. Click one to open it. The note is saved as you type.
+
+The buttons beside the camera:
+
+| Button | What it does |
+|---|---|
+| Checklist | Turns the lines around the cursor into checklist items, or back into plain lines |
+| The arrow | A menu of your notes, and **New Note**, **Copy Note**, **Show in Finder** and **Delete Note** |
+| New note | Starts a note, or goes back to the empty one already waiting |
+
+A note you leave empty goes away by itself. **Delete Note** moves its file to the Trash.
+
+To add a note without opening the section, type `note` and the text in the [command field](/command-field/). The **Notes** widget in [Widgets](/widgets/) shows the same notes.
+
+## Checklists
+
+A line that starts with `- [ ] ` is a checklist item, drawn with a box. Click the box to tick it, and the item is struck through. Return carries a checklist or a bulleted list on to the next line, and Return on an empty item ends the list. Headings starting with `#` are bold.
+
+## Markdown files
+
+Each note is a `.md` file named after its first line, and the name follows when the first line changes. If another note has the name, it gets a number, like `Groceries 2.md`.
+
+Changes made on disk, by another app or another Mac, show up as they land. Up to 500 notes show, the most recently changed, and a file over 4 MB is left out rather than read in part.
+
+## The folder and iCloud
+
+Choose where notes live in <Path to="Settings → Sections → Notes" />:
+
+- **Use iCloud Drive** keeps them in a **Dynotch Notes** folder in iCloud Drive, so they're on all your Macs. It shows while iCloud Drive is on.
+- **Choose Folder…** puts them anywhere you like, such as a folder of other Markdown notes.
+- **Use Dynotch's Folder** goes back to `~/Library/Application Support/Dynotch/Notes`.
+- **Show in Finder** opens the folder in use.
+
+## Notes left behind
+
+Leaving Dynotch's own folder takes your notes along. Any other folder keeps its notes, because it may hold other Markdown of yours, or be in iCloud Drive for your other Macs. So the next folder starts without them, and the section says how many stayed behind and where.
+
+<Shot name="o-notes-5-left-behind" alt="The Notes section with a strip over the note: 3 notes stayed behind in Obsidian Vault, and a Bring Them Here button." />
+
+**Bring Them Here** moves them over. In Settings, **Switch Back** returns to the folder they're in instead.
+
+<Note warn>Bringing notes out of iCloud Drive takes them off your other Macs.</Note>
+
+## A failed save
+
+If a note can't be saved, say because its folder went away, a strip over the note says **Couldn't save**. Dynotch tries again every 30 seconds. Check the folder in <Path to="Settings → Sections → Notes" />, or choose another.

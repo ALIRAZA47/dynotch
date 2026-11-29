@@ -16,7 +16,7 @@ open -g 'dynotch://notify?text=Hello&tint=orange'
 | Link | What it does |
 |---|---|
 | `dynotch://notify?text=…` | Shows a notice |
-| `dynotch://open?tab=tray` | Opens the notch on a tab |
+| `dynotch://open?tab=tray` | Opens the notch on a section |
 | `dynotch://close` | Closes the notch |
 | `dynotch://timer/start` | Controls the focus timer |
 | `dynotch://tray/add?path=…` | Adds files to the Tray |
@@ -37,7 +37,7 @@ open -g 'dynotch://notify?text=Hello&tint=orange'
 
 ## open
 
-`tab` is `home`, `tray`, `focus` or `stats`, and `nook` works for `home`. Without one, the notch opens as it would by hand.
+`tab` names a section: `live`, `music`, `tray`, `focus`, `agents`, `stats` (Control), `clipboard`, `notes`, `calendar` or `home` (Widgets), and `nook` works for `home`. Without one, or with a name it doesn't know, the notch opens on Live. A section that's turned off, or Agents with no sessions, opens Live too.
 
 ## timer
 

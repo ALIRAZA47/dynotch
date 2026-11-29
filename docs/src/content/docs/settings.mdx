@@ -4,29 +4,31 @@ navTitle: Settings reference
 description: Every page of the Settings window, row by row.
 ---
 
-Open Settings from the menu bar menu, or from the **···** button in the open notch's header. <Keys k="⌘1" /> to <Keys k="⌘8" /> jump between its pages.
+Open Settings from the menu bar menu, or from **Settings…** in the **···** menu at the top right of the open notch. **Edit Layout…** in that menu goes straight to [Sections](#sections). <Keys k="⌘1" /> to <Keys k="⌘8" /> jump between the pages, and `settings tray` in the [command field](/command-field/) opens one by name.
 
 ## General
 
 How the notch opens, and where it shows up.
 
-<Shot name="settings-1-general" themed eager alt="The General page of Dynotch's Settings." />
+<Shot name="settings-1-general" themed eager alt="The General page of Dynotch's Settings: switches for Hover, Swipe, Keyboard shortcut and Haptic feedback, then Hover shows with A glance and The full notch, The full notch picked, and Hover delay at 0.15 seconds." />
 
 | Setting | What it does | Starts as |
 |---|---|---|
 | Hover | A glance, or the whole notch, when the pointer rests on it | On |
-| Swipe | Swipe down to open, up to close, sideways to skip a track or change tabs | On |
+| Swipe | Swipe down on the trackpad to open, up to close, sideways to skip a track or, once it's open, to change sections | On |
 | Keyboard shortcut | Toggles the notch with <Keys k="⌃⌥N" /> | On |
 | Haptic feedback | A tap from the trackpad when the notch responds | On |
-| Hover shows | A glance, or the full notch | A glance |
+| Hover shows | **A glance** or **The full notch**. See [Glance](/glance/) | The full notch |
 | Hover delay | From 0 to 1 second | 0.15 s |
 | Open it with <Keys k="⌃⌥K" /> | The command field, from anywhere | On |
 | Suggest what you use | An empty command field lists your recent and frequent commands first. See [What you use comes first](/command-field/#what-you-use-comes-first) | On |
-| Show the notch on | Built-in display, Main display or All displays | Built-in display |
+| Show the notch on | Built-in display, Main display or All displays. See [Displays](/displays/) | Built-in display |
 | Profiles | Saved setups. See [Profiles](/profiles/) | None |
-| Show menu bar icon | Settings, the tray and the timer, a click away | On |
 | Terminal setup | Puts the `dynotch` command, the hooks and the status line in place. See below | Nothing changed |
 | Launch at login | Starts Dynotch when you log in. Move it to Applications first | Off |
+| Show menu bar icon | Settings, the tray and the timer, a click away | On |
+
+**Hover shows** and **Hover delay** only show while **Hover** is on.
 
 ### Terminal setup
 
@@ -41,36 +43,39 @@ A card that does in a click what used to take a link and a dotfile edit. Nothing
 
 The hooks and the status line run the link, so they bring it along, and taking the link out takes them out too.
 
-Whatever else is in those files stays as it is. A status line you already have stays: to feed the usage ring as well, see [Claude usage](/claude-usage/). An old copy of the `dynotch` script at `~/.local/bin/dynotch` is replaced with the link. Anything else there stays, along with the hooks, until you move it, and **Show in Finder** takes you to it. A settings file that isn't valid JSON is left alone. If a file changes while you're reviewing, nothing is touched and you get a fresh look.
+Whatever else is in those files stays as it is. A status line you already have stays: to feed the usage numbers as well, see [Claude usage](/claude-usage/). An old copy of the `dynotch` script at `~/.local/bin/dynotch` is replaced with the link. Anything else there stays, along with the hooks, until you move it, and **Show in Finder** takes you to it. A settings file that isn't valid JSON is left alone. If a file changes while you're reviewing, nothing is touched and you get a fresh look.
 
 Before changing a file, Dynotch copies it to `~/Library/Application Support/Dynotch/setup-backups`, and keeps the last five of each.
 
 ## Appearance
 
-The size and finish of the open notch. See [Appearance](/appearance/).
+Theme, accent, size, and where the buttons go. See [Appearance](/appearance/).
 
-<Shot name="settings-2-appearance" themed alt="The Appearance page of Dynotch's Settings." />
+<Shot name="o-settings-appearance" themed alt="The Appearance page of Dynotch's Settings, with a model of the open notch at the top, Theme, Accent, Button roundness and the Section buttons choices." />
 
 | Setting | What it does | Starts as |
 |---|---|---|
-| Width | 600 to 840 points | 680 pt |
-| Height | 196 to 260 points | 228 pt |
-| Artwork tint | Colors the player with the album art | On |
+| Theme | Light, Dark or Follow macOS | Follow macOS |
+| Accent | Cobalt and nine others | Cobalt |
+| Button roundness | 0 to 16 points, for buttons, switches, rows and fields | 3 pt |
+| Section buttons | Under the panel, Both sides, Left side, Right side, Beside the camera, Floating arc, or Hidden · type to go | Under the panel |
+| Row actions | On hover, Always shown, Main action only, Action bar, Beside the camera, or ··· menu | On hover |
+| Motion | Springy, Smooth or Minimal | Springy |
+| Closed notch shows | Status dots, Icon and figure, or Nothing | Status dots |
+| Width | 640 to 880 points | 720 pt |
+| Height | 300 to 460 points | 360 pt |
 | Shadow | A soft shadow under the open notch | On |
+| Artwork tint | Colors the player with the album art instead of the accent | On |
 | Virtual notch | Notch or Line, on displays without one | Notch |
 | Virtual notch width | 140 to 280 points | 190 pt |
-| Material | Black, or Glass on macOS 26 and later | Black |
-| Accent color | Nine colors | Lavender |
-| Corners, Top | 6 to 20 points | 12 pt |
-| Corners, Bottom | 16 to 40 points | 30 pt |
 
 ## Live Activities
 
 What the closed notch shows beside the camera. See [Live activities](/live-activities/).
 
-<Shot name="settings-3-activities" themed alt="The Live Activities page of Dynotch's Settings." />
+<Shot name="settings-3-activities" themed alt="The Live Activities page of Dynotch's Settings, with the focus timer previewed in a model notch, and tiles for Now playing, Track changes, Focus timer, Volume & brightness, Charging, Low battery, Upcoming events, Bluetooth devices and Muted microphone, 18 of 18 on." />
 
-The eighteen activities each have a switch, all on to start with, and a **Preview** tile shows a sample in the notch. Below them:
+The eighteen activities each have a switch, all on to start with: Now playing, Track changes, Focus timer, Volume & brightness, Charging, Low battery, Upcoming events, Bluetooth devices, Muted microphone, Timers, Downloads, Focus, Notifications, Keep Awake, Script progress, Claude Code, Claude usage and CI runs. Point at one and the model notch at the top of the page shows it, and the **Preview** tile shows a sample in the real notch. Below them:
 
 | Setting | What it does | Starts as |
 |---|---|---|
@@ -80,59 +85,78 @@ The eighteen activities each have a switch, all on to start with, and a **Previe
 | Downloads to the Tray | Puts each finished download in the Tray | Off |
 | Quiet on calls | Notices wait while the mic or a camera is in use | On |
 | Quiet in full screen | Notices wait while a slideshow or a film fills the screen | On |
-| Live equalizer | Bars that follow the music | Off |
-| Replace system HUD | Only Dynotch's meter shows for the volume and brightness keys | Off |
 | Hide message text | Shows only the app and who a notification is from | Off |
 | Copy login codes | A peek with a code in it gets a Copy Code button | On |
 | Sum up after a Focus | One line on what came in while it was on, by app | On |
 | Show notifications from | Which apps peek, and **Other apps** | All |
+| Live equalizer | Bars that follow the music | Off |
+| Replace system HUD | Only Dynotch's meter shows for the volume and brightness keys | Off |
 
-## Nook & Widgets
+The four notification rows only show while **Notifications** is on. See [Notification peeks](/notifications/) and [Audio and keys](/audio-keys/).
 
-Tabs, widgets and music in the open notch. See [Nook](/nook/).
+## Sections
 
-<Shot name="settings-4-nook" themed alt="The Nook & Widgets page of Dynotch's Settings." />
+The sections under the open notch, and their widgets. **Edit Layout…** in the open notch's **···** menu comes here too.
+
+<Shot name="o-settings-sections" themed alt="The Sections page of Dynotch's Settings, with a model of the open notch showing 9 sections under the panel, and a switch for each section: Live always on, then Music, Tray, Focus, Agents, Control, Clipboard and Notes." />
+
+Each section has a switch, all on to start with, in the order of their buttons:
+
+| Section | What it holds |
+|---|---|
+| Live | What's going on now, most urgent first. It's always on. See [Live](/live/) |
+| Music | The player, and lyrics when they're on. See [Music](/music/) |
+| Tray | Files you're working with. See [Tray](/tray/) |
+| Focus | The focus timer, your timers and reminders. See [Focus](/focus/) |
+| Agents | Claude Code sessions. It only shows while there are some. The switch is the same as **Claude Code** in Live Activities. See [Agents](/agents/) |
+| Control | Toggles, sliders and batteries. See [Control](/control/) |
+| Clipboard | What you've copied. See [Clipboard](/clipboard/) |
+| Notes | Notes in Markdown files. See [Notes](/notes/) |
+| Calendar | Today's events. See [Calendar](/calendar/) |
+| Widgets | The two widgets you pick. See [Widgets](/widgets/) |
+
+Under the Widgets switch, **First widget** and **Second widget** each pick one of Weather, World clock, Shortcuts, Focus timer, Batteries, Quick toggles, Notes or Nothing. They start as Weather and World clock. Pick Nothing for one of them to give the other the whole width. With Nothing for both, the Widgets section is left out.
+
+The rest of the page holds the settings of what the sections show:
 
 | Setting | What it does | Starts as |
 |---|---|---|
-| Tabs | Show or hide Tray, Focus and Control | All on |
-| First widget | The first in the stack beside the player | Calendar |
-| Second widget | The second in the stack | Mirror |
-| Show all-day events | Lists them in the Calendar widget | On |
-| Notes | Where your notes live | Dynotch's folder |
-| City | The city for the weather | None |
-| Use my location | Weather where your Mac is | Off |
+| Show synced lyrics | The line being sung, under the song's title. Sends each song's title, artist, album and length to `lrclib.net`. See [Lyrics](/music/#lyrics) | Off |
+| In the closed notch | That line on a second row under the camera, while **Closed notch shows** is **Icon and figure** | Off |
+| Show all-day events | Lists them with the day's events | On |
+| Notes | Where your notes live: **Choose Folder…**, **Use iCloud Drive** or **Use Dynotch's Folder**. See [Notes](/notes/) | Dynotch's folder |
+| Use my location | Weather where your Mac is, instead of a city | Off |
+| City | The city for the weather, found as you type | None |
 | Temperature | Like the system, Celsius or Fahrenheit | Like the system |
-| Rain alerts | A heads-up when rain is about to start | On |
-| Show synced lyrics | The line being sung, under the song's title. Sends each song's name to `lrclib.net`. See [Lyrics](/nook/#lyrics) | Off |
-| In the closed notch | That line on a second row under the camera | Off |
-| World clock | Up to four cities, for the World clock widget | London, New York, Tokyo |
+| Rain alerts | A heads-up in the closed notch when rain is about to start | On |
+| World clock | Up to four cities, for the World clock widget. Click one to take it off | London, New York, Tokyo |
 | Pinned shortcuts | Up to four, for the Shortcuts widget | None |
 
 ## Tray
 
 A shelf in the notch for the files you're using. See [Tray](/tray/).
 
-<Shot name="settings-5-tray" themed alt="The Tray page of Dynotch's Settings." />
+<Shot name="settings-5-tray" themed alt="The Tray page of Dynotch's Settings, with Open on drag on and Keep copies off, then the Screenshots settings with After capture set to Copy." />
 
 | Setting | What it does | Starts as |
 |---|---|---|
 | Open on drag | Opens the Tray when files are dragged toward the notch | On |
 | Keep copies | Keeps a copy of every dropped file | Off |
-| Keep screenshots and downloads | How long they stay: a day, a week, or until removed | A week |
 | Add screenshots to the tray | New screenshots and screen recordings show up here | On |
-| Capture with <Keys k="⌃⌥S" /> | Freezes the screen to select a region and mark it up | On |
+| Capture with <Keys k="⌃⌥S" /> | Freezes the screen to select a region and mark it up. See [Capture](/capture/) | On |
 | Shutter sound | The Screenshot app's click when a capture is taken | On |
 | After capture | What Return does: Copy, Save or Copy and save | Copy |
-| Keep clipboard history | The last 50 things you copy, in the Tray and with `clip` in the command field. See [Clipboard](/tray/#clipboard) | Off |
+| Record as | What a [recording](/capture/#recording) comes out as: MP4 or GIF, with no sound in either | MP4 |
+| Keep screenshots and downloads | How long they stay: A day, A week, or Until removed | A week |
+| Keep clipboard history | The last 50 things you copy, in the Clipboard section and with `clip` in the command field. See [Clipboard](/clipboard/) | Off |
 
-**Clear Clipboard History** forgets everything that isn't pinned. If macOS is refusing, the same card says so, with a button to Privacy & Security.
+The **In the tray** card counts what's there, with **Show Folder** and **Clear Tray**. **Clear Clipboard History** forgets everything that isn't pinned. If macOS is refusing to let Dynotch read the clipboard, the Clipboard card says so, with a button to Privacy & Security.
 
 ## Focus Timer
 
 The rhythm of the Pomodoro timer. See [Focus](/focus/).
 
-<Shot name="settings-6-focus" themed alt="The Focus Timer page of Dynotch's Settings." />
+<Shot name="settings-6-focus" themed alt="The Focus Timer page of Dynotch's Settings: Focus 25 minutes, Short break 5, Long break 15, Long break after 4 sessions, a round of 2 hours 10 minutes, Auto-start off and Sound on." />
 
 | Setting | What it does | Starts as |
 |---|---|---|
@@ -143,13 +167,15 @@ The rhythm of the Pomodoro timer. See [Focus](/focus/).
 | Auto-start | Starts the next phase automatically | Off |
 | Sound | Plays a sound when a phase or a named timer ends | On |
 | When a session starts | A Shortcut to run, which can turn on a Focus. See [Turning on a Focus](/focus/#turning-on-a-focus) | None |
-| When it ends | A Shortcut to run as a session reaches zero, or you skip or reset it | None |
+| When it ends | A Shortcut to run however a session ends | None |
+
+The page also says how long a whole round takes.
 
 ## Permissions
 
 Each one is asked for when a feature first needs it. This page shows the status of each, with a button to allow it. See [Permissions](/permissions/).
 
-<Shot name="settings-7-permissions" themed alt="The Permissions page of Dynotch's Settings, listing each permission with its status." />
+<Shot name="settings-7-permissions" themed alt="The Permissions page of Dynotch's Settings, listing Calendar, Reminders, Accessibility, System audio recording, Bluetooth, Screen Recording and the Downloads folder, each with Allowed or an Allow button." />
 
 ## About
 
@@ -161,4 +187,4 @@ The version, the **Welcome Tour** button, and:
 | Keyboard | The main keyboard shortcuts. [Shortcuts and gestures](/shortcuts/) has them all |
 | Diagnostics | Saves a [Focus report](/troubleshooting/#the-notch-shows-the-wrong-focus), for when the notch shows the wrong Focus |
 
-<Shot name="settings-8-about" themed alt="The About page of Dynotch's Settings, showing version 1.4.0." />
+<Shot name="settings-8-about" themed alt="The About page of Dynotch's Settings, with the app's icon, its name and version, and the Welcome Tour button." />

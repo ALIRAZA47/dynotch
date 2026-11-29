@@ -4,20 +4,20 @@ import screens from '../data/screens.json';
 const base = import.meta.env.BASE_URL;
 
 const states = [
-  { id: 'closed', label: 'Closed', caption: 'Live activities beside the camera.' },
-  { id: 'glance', label: 'Glance', caption: 'Rest the pointer on the notch.' },
-  { id: 'nook', label: 'Nook', caption: 'Your music, and a stack of widgets beside it.' },
+  { id: 'closed', label: 'Closed', caption: 'Status dots beside the camera, and the album art while music plays.' },
+  { id: 'glance', label: 'Glance', caption: 'A notice’s buttons and a control or two, in a glance.' },
+  { id: 'live', label: 'Live', caption: 'Everything going on now, most urgent first. Where the notch opens.' },
+  { id: 'music', label: 'Music', caption: 'The player, on the album art.' },
   { id: 'tray', label: 'Tray', caption: 'A shelf for the files you’re using.' },
-  { id: 'focus', label: 'Focus', caption: 'Pomodoro, named timers, reminders and notes.' },
   { id: 'control', label: 'Control', caption: 'Toggles, sliders, batteries and the system at a glance.' },
 ];
 
 const scenes = [
-  { state: 'glance', file: 'glance-1-music', alt: 'The glance: the track, a scrubber, and play and skip buttons.' },
-  { state: 'nook', file: '10-open-nook', alt: 'The open notch on the Nook tab: the music player beside the next calendar event.' },
-  { state: 'tray', file: '12-open-tray', alt: 'The Tray tab: a shelf of files with a tile for adding more.' },
-  { state: 'focus', file: '14-open-focus', alt: 'The Focus tab: a Pomodoro dial, named timers and reminders.' },
-  { state: 'control', file: '15-open-control', alt: 'The Control tab: toggle tiles, display and sound sliders, and battery rings.' },
+  { state: 'glance', file: 'stage-glance', alt: 'The glance: the track, a scrubber, and play and skip buttons.' },
+  { state: 'live', file: 'stage-live', alt: 'The open notch on Live: rows for what’s going on, each with its buttons.' },
+  { state: 'music', file: 'stage-music', alt: 'The Music section: the cover, the track, a scrubber and the controls, on the album art.' },
+  { state: 'tray', file: 'stage-tray', alt: 'The Tray section: a shelf of files, with a strip for adding more.' },
+  { state: 'control', file: 'stage-control', alt: 'The Control section: toggle tiles, display and sound sliders, actions and batteries.' },
 ];
 
 const size = (file: string) => {
@@ -26,10 +26,10 @@ const size = (file: string) => {
 };
 ---
 
-<section class="wrap stage" data-stage data-state="nook" aria-label="Dynotch in each of its states">
+<section class="wrap stage" data-stage data-state="live" aria-label="Dynotch in each of its states">
   <div class="stage-frame">
     <div class="stage-scene">
-      <img src={`${base}screens/03-closed-music.webp`} {...size('03-closed-music')} alt="The closed notch, with album art and an equalizer either side of the camera." />
+      <img src={`${base}screens/stage-closed.webp`} {...size('stage-closed')} alt="The closed notch, with album art, two status dots and moving bars either side of the camera." />
       {
         scenes.map(({ state, file, alt }) => (
           <div class="stage-scene stage-layer" data-scene={state}>
@@ -41,7 +41,7 @@ const size = (file: string) => {
     </div>
   </div>
 
-  <div class="stage-reel" data-reel tabindex="0" aria-label="The notch's four tabs. Swipe to move between them.">
+  <div class="stage-reel" data-reel tabindex="0" aria-label="Four of the notch's sections. Swipe to move between them.">
     {
       scenes
         .filter(({ state }) => state !== 'glance')
@@ -57,7 +57,7 @@ const size = (file: string) => {
     <div class="stage-tabs well" role="group" aria-label="Choose a state">
       {
         states.map(({ id, label, caption }) => (
-          <button type="button" data-pick={id} data-caption={caption} aria-pressed={id === 'nook' ? 'true' : 'false'}>
+          <button type="button" data-pick={id} data-caption={caption} aria-pressed={id === 'live' ? 'true' : 'false'}>
             {label}
           </button>
         ))
@@ -83,7 +83,7 @@ const size = (file: string) => {
   const caption = stage.querySelector<HTMLElement>('.stage-caption')!;
   const buttons = [...stage.querySelectorAll<HTMLButtonElement>('[data-pick]')];
   const reel = stage.querySelector<HTMLElement>('[data-reel]')!;
-  const tabs = ['nook', 'tray', 'focus', 'control'];
+  const tabs = ['live', 'music', 'tray', 'control'];
   const onPhone = matchMedia('(max-width: 860px)');
 
   let intro: number | undefined;
@@ -140,12 +140,12 @@ const size = (file: string) => {
   notch.addEventListener('click', () => {
     takeOver();
     clearTimeout(hover);
-    show('nook');
+    show('live');
   });
 
   // The glance's slab is taller than the notch, so a click on any of it opens the rest.
   frame.addEventListener('click', (event) => {
-    if (stage.dataset.state === 'glance' && event.target !== notch) show('nook');
+    if (stage.dataset.state === 'glance' && event.target !== notch) show('live');
   });
 
   stage.addEventListener('keydown', (event) => {
@@ -155,6 +155,6 @@ const size = (file: string) => {
   if (stage.dataset.state === 'closed') {
     for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.pick === 'closed' ? 'true' : 'false');
     caption.textContent = buttons[0].dataset.caption!;
-    intro = window.setTimeout(() => show('nook'), 1100);
+    intro = window.setTimeout(() => show('live'), 1100);
   }
 </script>

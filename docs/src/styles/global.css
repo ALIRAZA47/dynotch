@@ -1447,7 +1447,7 @@ p {
 
 .stage-frame {
   position: relative;
-  aspect-ratio: 1568 / 536;
+  aspect-ratio: 1600 / 900;
   border-radius: 16px;
   overflow: hidden;
   background: #6c80cf;
@@ -1472,7 +1472,7 @@ p {
    out of the notch, and because everything around the slab is the same desktop, the picture never
    jumps: what's on screen at the end is the render itself. */
 .stage-layer {
-  clip-path: inset(0 32.7% 88.2% 32.7% round 0 0 22px 22px);
+  clip-path: inset(0 38.4% 92.9% 38.4% round 0 0 22px 22px);
   opacity: 0;
   transition:
     clip-path 0.34s var(--glide),
@@ -1480,9 +1480,9 @@ p {
 }
 
 .stage[data-state='glance'] [data-scene='glance'],
-.stage[data-state='nook'] [data-scene='nook'],
+.stage[data-state='live'] [data-scene='live'],
 .stage[data-state='tray'] [data-scene='tray'],
-.stage[data-state='focus'] [data-scene='focus'],
+.stage[data-state='music'] [data-scene='music'],
 .stage[data-state='control'] [data-scene='control'] {
   z-index: 1;
   clip-path: inset(0 0 0 0 round 0);
@@ -1501,10 +1501,10 @@ p {
 .stage-hit {
   position: absolute;
   top: 0;
-  left: 32.7%;
+  left: 38.4%;
   z-index: 2;
-  width: 34.6%;
-  height: 12%;
+  width: 23.2%;
+  height: 7.1%;
   min-height: 34px;
   padding: 0;
   border: 0;
@@ -1513,9 +1513,9 @@ p {
   cursor: pointer;
 }
 
-.stage[data-state='nook'] .stage-hit,
+.stage[data-state='live'] .stage-hit,
 .stage[data-state='tray'] .stage-hit,
-.stage[data-state='focus'] .stage-hit,
+.stage[data-state='music'] .stage-hit,
 .stage[data-state='control'] .stage-hit {
   display: none;
 }
@@ -1983,16 +1983,16 @@ p {
 
   .stage-reel-item {
     flex: 0 0 100%;
-    aspect-ratio: 1360 / 536;
+    aspect-ratio: 1440 / 900;
     overflow: hidden;
     scroll-snap-align: start;
   }
 
   .stage-reel-item img {
-    width: 115.3%;
+    width: 111.1%;
     max-width: none;
     height: auto;
-    margin-left: -7.65%;
+    margin-left: -5.55%;
   }
 
   .stage-bar {
@@ -2287,9 +2287,9 @@ p {
 
   /* The notch fills the frame, and only the desktop either side of it goes. */
   .shot.wide .shot-frame img {
-    width: 115.3%;
+    width: 111.1%;
     max-width: none;
-    margin-left: -7.65%;
+    margin-left: -5.55%;
   }
 
   .shots .shot {

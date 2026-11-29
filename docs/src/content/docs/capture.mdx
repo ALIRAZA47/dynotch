@@ -6,9 +6,9 @@ open:
   href: dynotch://capture
 ---
 
-Press <Keys k="⌃⌥S" />, choose **Capture Screen** in the menu bar menu, click the Control tab's **Capture** tile, or run `dynotch capture`. Every display freezes under a dimmed overlay, like Flameshot.
+Press <Keys k="⌃⌥S" />, choose **Capture Screen** in the menu bar menu, click **Capture** among the actions in the [Control](/control/) section, or run `dynotch capture`. Every display freezes under a dimmed overlay, like Flameshot.
 
-<Shot name="capture-2-editor-dark" eager alt="The capture editor over a frozen screen, with a region selected and marked up with a rectangle, a circle, an arrow, numbered badges, blurred text and a handwritten line, and a toolbar under the selection." />
+<Shot name="capture-2-editor" themed eager alt="The capture editor over a frozen screen, with a region selected and marked up with a rectangle, a circle, an arrow, numbered badges, blurred text and a handwritten line, and a toolbar under the selection." />
 
 ## Selecting a region
 
@@ -68,13 +68,13 @@ A web link also gets a notice saying where it goes, with an **Open** button in t
 
 A pinned capture stays above every window until you press <Keys k="Esc" /> or <Keys k="⌘W" />, or click its close glyph.
 
-<Shot name="capture-4-pinned-dark" alt="A pinned capture floating as its own window, with its markup in place." />
+<Shot name="capture-4-pinned" themed alt="A pinned capture floating as its own window, with its markup in place." />
 
 ## Recording
 
-Press <Keys k="V" />, or click the red **Record** button, and the region records instead. The overlay goes, a thin red line shows what's being recorded, and the closed notch shows a red dot and the time. Dynotch's own windows, the notch and that line included, stay out of the recording. The pointer stays in it. Marks aren't recorded, and neither is sound.
+Press <Keys k="V" />, or click the red **Record** button, and the region records instead. The overlay goes, a thin red line shows what's being recorded, and the closed notch shows a red dot. With **Closed notch shows** set to **Icon and figure**, the time shows beside it. Dynotch's own windows, the notch and that line included, stay out of the recording. The pointer stays in it. Marks aren't recorded, and neither is sound.
 
-Choose **MP4** or **GIF** at the right of the toolbar's second row, or in <Path to="Settings → Tray" />.
+Choose **MP4** or **GIF** near the right end of the toolbar's top row, or in <Path to="Settings → Tray" />.
 
 ### Stopping
 
@@ -82,9 +82,11 @@ A click on the notch never stops a recording. It brings up the [glance](/glance/
 
 Any of these stops it too:
 
-- <Keys k="⌃⌥S" />, **Stop Recording** in the menu bar menu, the Control tab's **Capture** tile, or `dynotch capture`: everything that opens Capture stops a recording instead
+- <Keys k="⌃⌥S" />, **Stop Recording** in the menu bar menu, or the Control section's **Capture**: each of these stops a recording instead of starting a capture
 - `stop` or `stop recording` in the [command field](/command-field/)
 - macOS's own stop control
+
+`dynotch capture` and a `dynotch://capture` link never stop a recording. While one runs, the notch says to stop it from the notch first.
 
 ### Where it goes
 

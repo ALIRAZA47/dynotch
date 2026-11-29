@@ -32,13 +32,21 @@ macOS only tells apps whether a Focus is on, so Dynotch reads which one from the
 
 <Path to="Settings → About → Diagnostics" /> saves a report of what the Focus settings hold. It keeps their shape, identifiers and times, and leaves names and places out, so it can be shared. [Open an issue](https://github.com/ALIRAZA47/dynotch/issues) and attach it.
 
+## A section is missing
+
+Each section but Live can be turned off in <Path to="Settings → Sections" />. Agents only shows while there are Claude Code sessions, and Widgets only while a widget is picked for it. With **Section buttons** set to **Hidden · type to go** in <Path to="Settings → Appearance" />, there are no buttons at all: type a section's name in the [command field](/command-field/#opening-a-section).
+
+## The closed notch only shows dots
+
+That's **Status dots**, how it starts. For the timer's ring and its time, a download's percentage and the rest as they were before 2.0, set <Path to="Settings → Appearance → Closed notch shows" /> to **Icon and figure**. See [Appearance](/appearance/#motion-and-the-closed-notch).
+
 ## The player doesn't show what's playing
 
-The player follows Apple Music and Spotify only. [Here's why](/limitations/#now-playing-covers-apple-music-and-spotify). If it's one of those two, check that Dynotch is allowed to control it in <Path to="System Settings → Privacy & Security → Automation" />.
+[Music](/music/) and the music row in Live follow Apple Music and Spotify only. [Here's why](/limitations/#now-playing-covers-apple-music-and-spotify). If it's one of those two, check that Dynotch is allowed to control it in <Path to="System Settings → Privacy & Security → Automation" />.
 
 ## No brightness slider
 
-The slider reaches the built-in display through a private framework. If that's unavailable, the slider isn't shown. It doesn't work on external displays.
+The slider reaches the built-in display through a private framework. If that's unavailable, the slider stays dimmed with a dash for its level, and its tooltip says the brightness can't be set from here. It doesn't work on external displays.
 
 ## Keys still show the system HUD
 

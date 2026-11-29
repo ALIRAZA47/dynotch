@@ -1,64 +1,97 @@
 ---
 title: Appearance
-description: The size and finish of the open notch.
+description: Theme, accent, buttons, motion and the size of the open notch.
 ---
 
-<Path to="Settings → Appearance" /> changes what the open notch is made of, its accent color, its size and how round it is. The model notch at the top of the page shows each change. The closed notch stays black, so it blends with the camera housing.
+<Path to="Settings → Appearance" /> sets how the open notch looks and where its buttons go. The model notch at the top of the page shows each change, with its size, theme and accent. The closed notch stays black whatever you pick, so it blends with the camera housing.
 
-<Shot name="settings-2-appearance" themed eager alt="The Appearance page of Dynotch's Settings, with a model of the notch at the top, Width and Height sliders, Black and Glass tiles, and a row of accent colors." />
+<Shot name="o-settings-appearance" themed eager alt="The Appearance page of Dynotch's Settings: a model of the open notch at 720 by 360 points, Theme set to Follow macOS, ten accent swatches with Cobalt picked, Button roundness at 3 points with a preview of Deny, Allow once and pause buttons, and the seven Section buttons choices." />
 
-## Size
+## Theme and accent
 
-| Setting | Range | Starts as |
-|---|---|---|
-| Width | 600 to 840 points | 680 pt |
-| Height | 196 to 260 points | 228 pt |
-
-Layouts fit at every size, and long lists scroll.
-
-## Material
-
-**Black** is like the camera housing. **Glass** is Liquid Glass, on macOS 26 and later: you see the desktop through it, and it stays black along the top, where it meets the camera.
+**Theme** is **Light**, **Dark** or **Follow macOS**, which it starts as.
 
 <Shots min={320}>
-  <Shot name="16-open-nook-glass" alt="The open notch on the Nook tab in the Glass material, with the desktop showing through." caption="Nook, on Glass" />
-  <Shot name="17-open-focus-glass" alt="The open notch on the Focus tab in the Glass material." caption="Focus, on Glass" />
+  <Shot name="o-live" alt="Live in the dark theme: a meeting with Join, the music, and three timers, with the section buttons under the panel." caption="Dark" />
+  <Shot name="o-live-light" alt="The same Live section in the light theme, on a pale panel." caption="Light" />
 </Shots>
 
-## Accent color
+**Accent** means "needs you", and marks what's selected, like the section you're on. Buttons that need you, like **Join** and **Review**, get a light wash of it and a thin border. It starts as Cobalt, and there are nine others: Lavender, Blue, Teal, Green, Yellow, Orange, Pink, Red and Graphite.
 
-The accent is for the selected tab, selections and buttons, and for the player while **Artwork tint** is off. There are nine: Lavender, Blue, Teal, Green, Yellow, Orange, Pink, Red and Graphite.
+## Button roundness
 
-<Shots min={220}>
-  <Shot name="accent-blue-control" alt="The Control tab in the Blue accent." caption="Blue" />
-  <Shot name="accent-green-control" alt="The Control tab in the Green accent." caption="Green" />
-  <Shot name="accent-yellow-control" alt="The Control tab in the Yellow accent." caption="Yellow" />
-  <Shot name="accent-orange-control" alt="The Control tab in the Orange accent." caption="Orange" />
-  <Shot name="accent-red-control" alt="The Control tab in the Red accent." caption="Red" />
-  <Shot name="accent-graphite-control" alt="The Control tab in the Graphite accent." caption="Graphite" />
-</Shots>
+How round buttons, switches, rows and fields are, from 0 points, which is square, to 16. It starts at 3. The **Preview** row under the slider shows a plain button, a red one and a symbol button at the roundness you pick.
 
-## Corners
+## Section buttons
 
-| Setting | Range | Starts as |
-|---|---|---|
-| Top | 6 to 20 points | 12 pt |
-| Bottom | 16 to 40 points | 30 pt |
+Where the buttons for Live, Music, Tray and the other sections sit around the open notch. Each button has a live figure under its icon: how many things are live, the track's time, how many files are in the Tray, the time left on the focus timer, the battery, how many notes, when the next event starts, or the temperature. Live and Agents get a dot in the accent while a tool call waits for you.
 
-The top is where the notch meets the edge of the screen. The cards inside round off with its bottom corners.
+| Choice | Where they go |
+|---|---|
+| Under the panel | A strip under the open notch. This is how it starts |
+| Both sides | A column down each side |
+| Left side | One column down the left |
+| Right side | One column down the right |
+| Beside the camera | Along the top, either side of the camera. The section's title and buttons move to the row under them |
+| Floating arc | Round buttons on an arc under the panel |
+| Hidden · type to go | None. Type a section's name in the [command field](/command-field/), or swipe sideways over the notch |
 
 <Shots min={320}>
-  <Shot name="18-open-control-pink-round" alt="The Control tab in Pink, with round corners." caption="Rounder, in Pink" />
-  <Shot name="19-open-tray-teal-square" alt="The Tray tab in Teal, with square corners." caption="Squarer, in Teal" />
+  <Shot name="o-place-sides" alt="Live with the section buttons in a column down each side of the panel: Live, Music, Tray, Focus and Control on the left, Clipboard, Notes, Calendar and Widgets on the right." caption="Both sides" />
+  <Shot name="o-place-left" alt="Live with all the section buttons in one column down the left of the panel." caption="Left side" />
+  <Shot name="o-place-band" alt="The Calendar section with the section buttons along the top, either side of the camera, and Calendar's title moved down a row." caption="Beside the camera" />
+  <Shot name="o-place-arc" alt="Music with the section buttons as round discs on an arc under the panel, Music's picked in the accent." caption="Floating arc" />
 </Shots>
 
-## Style
+## Row actions
+
+Where a row's buttons, like **Join**, **Pause** or **Stop**, appear.
+
+| Choice | Where they show |
+|---|---|
+| On hover | On the row under the pointer. This is how it starts |
+| Always shown | On every row, all the time |
+| Main action only | A row's main button always, the rest under the pointer |
+| Action bar | In a bar over the command field, for the row under the pointer |
+| Beside the camera | Beside the camera, in place of the section's own buttons, for the row under the pointer |
+| ··· menu | Behind a **···** button on each row |
+
+<Shots min={320}>
+  <Shot name="o-rows-bar-live" alt="Live with an empty bar over the command field that says Point at a row for its actions." caption="Action bar, in Live" />
+  <Shot name="o-rows-bar-focus" alt="Focus with the same bar over the command field, under the timers." caption="Action bar, in Focus" />
+</Shots>
+
+A session in [Agents](/agents/) with a tool call waiting keeps its buttons showing, whichever you pick.
+
+## Motion and the closed notch
+
+| Setting | Choices | Starts as |
+|---|---|---|
+| Motion | **Springy** overshoots a little as the panel opens and the section buttons slide out. **Smooth** settles without overshooting. **Minimal** is a short ease, with no spring | Springy |
+| Closed notch shows | **Status dots**, **Icon and figure** or **Nothing**. See [Live activities](/live-activities/) | Status dots |
+
+With **Status dots**, a dot beside the camera stands for each thing that's live. It's white while something runs, like a timer, a download or a CI run, the accent while it waits on you, like a tool call or a meeting with a link about to start, and red while the screen is being recorded. Dots for what belongs to Live, Music, Tray, Focus and Agents sit to the left of the camera, and the rest to the right. While Apple Music or Spotify plays, the album art sits on the left and moving bars on the right. Notices, the volume and brightness meter, notification peeks and a new song's title still show in full.
+
+**Icon and figure** brings back the activities from before 2.0, like the timer's ring and its time. **Nothing** leaves only the camera housing, apart from notices.
+
+<Shots min={320}>
+  <Shot name="03-closed-music" alt="The closed notch with the album art on the left, two white dots beside it, and moving bars on the right." caption="Status dots" />
+  <Shot name="05-closed-timer-figure" alt="The closed notch with the focus timer's ring on the left and 18:24 on the right." caption="Icon and figure" />
+</Shots>
+
+## Open notch
 
 | Setting | What it does | Starts as |
 |---|---|---|
-| Artwork tint | Colors the player with the album art instead of the accent | On |
+| Width | 640 to 880 points | 720 pt |
+| Height | 300 to 460 points | 360 pt |
 | Shadow | A soft shadow under the open notch | On |
+| Artwork tint | Colors the player with the album art instead of the accent. See [Music](/music/#artwork-tint) | On |
+
+## Virtual notch
+
+On displays without a camera notch, Dynotch draws one. **Notch** hangs from the menu bar. **Line** is a faint line along the top edge that covers nothing, and grows into the notch while something's showing, when you hover and when it opens. Its width goes from 140 to 280 points, and starts at 190. See [Displays](/displays/).
 
 ## Accessibility settings
 
-Dynotch follows three of the system's. With Reduce Motion on, what's inside the notch fades instead of sliding, though the notch itself still grows. Increase Contrast brings up its quieter text, tracks and lit edges. Reduce Transparency keeps the open notch black, even with **Glass** chosen.
+Dynotch follows two of the system's. With Reduce Motion on, what's inside the notch fades in instead of growing. Increase Contrast brings up its quieter text and lines.

@@ -3,15 +3,17 @@ title: Notification peeks
 description: Messages, Mail, Slack and more slide out of the closed notch as they arrive.
 ---
 
-When a notification arrives, it slides out of the closed notch: the app's symbol, who it's from, and a line of text.
+When a notification arrives, it slides out of the closed notch: the app's own icon, who it's from, and a line of text.
 
-<Shot name="09-closed-notification" eager alt="A message from Anna sliding out of the closed notch, under the camera." />
+<Shot name="09-closed-notification" eager alt="A message from Anna sliding out of the closed notch, with the Messages icon, her name and the start of what she wrote." />
 
-Messages, Mail, Slack, Microsoft Teams, Outlook, WhatsApp, Telegram, Signal, Discord, FaceTime, Zoom, Calendar and Reminders have symbols of their own. Other apps get a bell, and the line starts with the app's name.
+When the app can't be found, Messages, Mail, Slack, Microsoft Teams, Outlook, WhatsApp, Telegram, Signal, Discord, FaceTime, Zoom, Calendar and Reminders have symbols of their own, and other apps get a bell. For an app that isn't on that list, the line starts with the app's name.
+
+In the [glance](/glance/#a-notices-buttons), **Open** follows the link the app put in its notification, so it lands on the conversation when the app gives one, and opens the app when it doesn't.
 
 <Shots min={320}>
-  <Shot name="09-closed-notification-other-app" alt="A notification from Script Editor in the closed notch, with a bell." caption="An app without a symbol of its own" />
-  <Shot name="09-closed-notification-private" alt="A message in the closed notch showing only the app and the sender." caption="With Hide message text on" />
+  <Shot name="09-closed-notification-other-app" alt="A notification titled Dynotch test in the closed notch, with Script Editor's icon, and a line that starts with Script Editor." caption="An app that isn't on the list" />
+  <Shot name="09-closed-notification-private" alt="A message in the closed notch showing only Anna and Messages." caption="With Hide message text on" />
 </Shots>
 
 ## Turning it on
@@ -24,7 +26,7 @@ macOS has no public API for other apps' notifications, so Dynotch reads them fro
 
 ## Choosing what peeks
 
-<Path to="Settings → Live Activities → Notifications" /> chooses which apps peek. **Other apps** covers everything without a symbol of its own.
+<Path to="Settings → Live Activities → Notifications" /> chooses which apps peek. **Other apps** covers every app that isn't on the list.
 
 Peeks stay hidden while any Focus is on, even for apps that Focus lets through, and while a display is mirrored. On a call or with something filling the screen, they [wait](/live-activities/#quiet) and show afterwards. Dynotch can't tell when the screen is shared, so **Hide message text**, which shows only the app and the sender, is worth turning on if you share it.
 
@@ -52,7 +54,7 @@ macOS saves a notification to that database about five seconds after it arrives,
 
 ## Trying it
 
-This posts a notification as Script Editor, which peeks with a bell while **Other apps** is on:
+This posts a notification as Script Editor, which peeks while **Other apps** is on:
 
 ```bash
 osascript -e 'display notification "Hello" with title "Test"'

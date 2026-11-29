@@ -1,9 +1,12 @@
 ---
 title: Agents
 description: Every Claude Code session in the notch, and tool calls you can answer from it.
+open:
+  label: Open Agents
+  href: dynotch://open?tab=agents
 ---
 
-Every [Claude Code](https://claude.com/claude-code) session shows up in the notch: what's working, what's waiting for you and what's done. When one asks to run something, you can allow or deny it from the notch, then go back to the session.
+Every [Claude Code](https://claude.com/claude-code) session shows up in the notch: what's working, what's waiting for you and what's done. When one asks to run something, you can review it, allow it once or deny it from the glance, then go back to the session.
 
 It works through Claude Code's hooks, in the terminal and in the desktop app, so nothing shows until they're in place.
 
@@ -24,33 +27,49 @@ To do it by hand, add this to `~/.claude/settings.json`:
     "PostToolUseFailure": [{ "hooks": [{ "type": "command", "command": "dynotch hook", "async": true }] }],
     "Notification": [{ "hooks": [{ "type": "command", "command": "dynotch hook", "async": true }] }],
     "Stop": [{ "hooks": [{ "type": "command", "command": "dynotch hook", "async": true }] }],
-    "PermissionRequest": [{ "hooks": [{ "type": "command", "command": "dynotch hook" }] }]
+    "PermissionRequest": [{ "hooks": [{ "type": "command", "command": "dynotch hook", "timeout": 600 }] }]
   }
 }
 ```
 
-This needs the [`dynotch` command](/dynotch-command/) on your `PATH`. Only `PermissionRequest` runs without `async`, since it's the one that waits for your answer.
+This needs the [`dynotch` command](/dynotch-command/) on your `PATH`. Only `PermissionRequest` runs without `async`, since it's the one that waits for your answer, and its `timeout` of 600 seconds gives you ten minutes to give one. Terminal setup writes the same.
 
 If Dynotch isn't running, the hooks do nothing and Claude Code carries on as usual.
 
 ## In the notch
 
-While something needs you, a count shows at the end of the closed notch's right ear, in orange. It stays there through calls and presentations.
+### Closed
 
-The Agents tab is there while there are sessions, with those waiting for you first. Each has a dot, its project and a quiet line:
+With **Closed notch shows** set to **Status dots**, a dot to the left of the camera stands for your sessions: white while one is working, and the accent while one is waiting for you. With **Icon and figure**, a count in orange at the end of the right ear says how many are waiting. It stays there through calls and presentations.
 
-| Dot | Line |
+### Live
+
+A tool call waiting for you is near the top of [Live](/live/), with only a meeting that's just started or about to start ahead of it: **Claude Code** and the project, with **Review** on the oldest one. A session that's working has a row further down, with what it's doing. A click on either row opens the Agents section.
+
+### The Agents section
+
+The Agents section is there while there are sessions. Its button counts them, and gets a dot in the accent while a tool call waits. Beside the camera, it says how many sessions there are and how many need you.
+
+<Shot name="o-agents" themed eager alt="The Agents section, 3 sessions, 1 needs you: a card ringed in the accent for dynotch, Wants to run: swift build, with Back to Ghostty and Review; rows for ratline-cli, Working, and docs, Done 9 min ago; a Build row for a CI run, 1 of 3; and the 5-hour and 7-day limits along the foot." />
+
+A session with a tool call waiting is a card ringed in the accent, at the top. It says how long it has waited, and its buttons always show, whatever **Row actions** says: **Review**, and the way back to its terminal. The other sessions are rows, with the project, a quiet line and how they stand:
+
+| Status | Line |
 |---|---|
-| Orange | `Wants to run: npm run screens` |
-| The accent | `Running swift build · 4 min` |
-| Green | `Done 2 min ago` |
-| Gray | `Ready`, for one that hasn't been asked anything yet |
+| Waiting | `Wants to run: npm run screens`, `Has a question for you` |
+| Working | `Running swift build · 4 min` |
+| Done | `Done 2 min ago` |
+| Ready | `Ready`, for one that hasn't been asked anything yet |
 
-**Back** goes to the session, on the [right tab](/terminal/) where the terminal allows that. For a session in the desktop app it brings Claude forward, and can't pick out the session. A terminal Dynotch doesn't know gets no button. **Review** turns the notch to that session's tool call in the [glance](/glance/). The project is the name of the folder the session started in.
+The project is the name of the folder the session started in. Under the sessions come the [CI](/ci/) run being followed, with **Open**, and the pull requests waiting for your review, with **Open**. With **Claude usage** on, Claude's 5-hour and 7-day limits sit along the foot, with how much is used and when each resets. See [Claude usage](/claude-usage/).
+
+**Back to iTerm**, or whichever terminal it was, goes to the session, on the [right tab](/terminal/) where the terminal allows that. It just says **Back** when the name doesn't fit. For a session in the desktop app it brings Claude forward, and can't pick out the session. A terminal Dynotch doesn't know gets no button. **Review** turns the notch to that session's tool call in the [glance](/glance/).
 
 ## Answering a tool call
 
-While a tool call is waiting, the notch goes to the glance rather than opening, whatever you've set resting the pointer to show. The glance has the project, the tool and all of what would happen:
+While a tool call is waiting, resting the pointer on the notch or clicking it brings up the glance rather than the open notch, whatever **Hover shows** says. **Review**, in Live or Agents, turns the open notch to the same glance. It has the project, the tool and all of what would happen:
+
+<Shot name="o-glance-approval" alt="The glance for a Bash tool call from dynotch: the folder, then swift build -c release --product Dynotch in a dark well, with Back to Ghostty on the left and Deny and Allow once on the right." />
 
 | Tool | What it shows |
 |---|---|
@@ -59,13 +78,15 @@ While a tool call is waiting, the notch goes to the glance rather than opening, 
 | Edit | The file's path, then what would go and what would come |
 | Anything else | The tool's full name and its whole input |
 
-A long one scrolls, and the line under it says so. A subagent's request is marked **Subagent**. With several waiting, they come oldest first, with **1 of 3** in the right ear. Answering one brings up the next.
+A long one scrolls, and the line under it says so. A subagent's request is marked **Subagent**. With several waiting, they come oldest first, with **1 of 3** in the right ear. Answering one brings up the next, and answering the last closes the notch.
 
-**Allow** and **Deny** are only ever here. The tab has **Review**, on purpose.
+<Shot name="o-glance-approval-several" alt="The glance for an Edit from ratline-cli, marked Subagent and 1 of 2: the file's path, a line taken out in red and two put in, in green, with Deny and Allow once." />
+
+**Allow once** and **Deny** are only ever here. Live and Agents have **Review**, on purpose.
 
 ### During a recording
 
-A [recording](/capture/#recording) keeps the glance, so **Stop** stays where you expect it, and the count shows beside the time. To answer from the notch, open it and click **Review** on the session's row. The glance stays on the tool calls until they're answered or the notch closes, then goes back to **Stop**.
+A [recording](/capture/#recording) keeps the glance, so **Stop** stays where you expect it, and the count shows beside the time. To answer from the notch, open it and click **Review** on the tool call's row in Live, or on the session's card in Agents. The glance stays on the tool calls until they're answered or the notch closes, then goes back to **Stop**.
 
 ### Your own prompt stays
 
@@ -73,13 +94,13 @@ The hook runs alongside Claude Code's own prompt, so you can answer in either pl
 
 A question nobody answers goes from the notch after a little over ten minutes. Claude Code's prompt is still there, and the session shows as waiting until it moves on.
 
-`AskUserQuestion` and the plan approval want more than a yes, so they stay in Claude Code's window. The session shows as waiting, with **Back**.
+`AskUserQuestion` and the plan approval want more than a yes, so they stay in Claude Code's window. The session shows as waiting, with its button back to the terminal.
 
-### Why Allow is hard to press by accident
+### Why Allow once is hard to press by accident
 
-Allow approves something real, so:
+**Allow once** approves something real, so:
 
-- Allow and Deny are dim and do nothing for 0.6 seconds after a tool call reaches the front, or as long as your double-click speed if that's slower. One that takes another's place waits 1.2 seconds, so a double click on Allow can't approve the one behind it, and neither can a pointer that's still resting there.
+- **Allow once** and **Deny** are dim and do nothing for 0.6 seconds after a tool call reaches the front, or as long as your double-click speed if that's slower. One that takes another's place waits 1.2 seconds, so a double click on **Allow once** can't approve the one behind it, and neither can a pointer that's still resting there.
 - What counts is when your press began. One that began while the buttons were dim, or on the tool call before this one, does nothing, however late you let go.
 - Nothing allows by itself. There's no key for it, no timeout that allows, and no script, `dynotch://` link or notice button can answer. When in doubt Dynotch says nothing, and Claude Code asks for itself.
 - What's shown can't hide. Control characters, terminal escapes, text-direction overrides, characters that draw nothing and marks stacked on one letter show as orange markers, like `<ESC>` or `<U+202E>`, instead of doing what they do. Right-to-left words keep their places in a line. Tabs show as a faint arrow. Nothing is cut short.
@@ -89,7 +110,7 @@ Allow approves something real, so:
 | What happened | The notice |
 |---|---|
 | A tool call is waiting | **Needs you**, with the tool and the project |
-| A session is asking in its own window, and no question reached the notch | **Needs you**, with the project and **Back** |
+| A session is asking in its own window, and no question reached the notch | **Needs you**, with the project and the button back to its terminal |
 | A turn of two minutes or more finishes | **Done**, with the project and how long it took |
 
 Turns shorter than that say nothing, so a busy day of sessions stays quiet. On a call or in a presentation, notices [wait](/live-activities/#quiet) as usual, and one about a question that's gone by then doesn't show.
@@ -111,8 +132,8 @@ Either comes back with the next thing it does.
 
 Nothing about a session is written to disk. It's all in memory, and goes when you quit.
 
-Rows and notices name a command alone, `swift build` say, since its arguments can hold tokens, and the notch is on screen when you share it. Only the glance shows a whole command. Nothing about a command reaches the [recent list](/glance/#recent) or `dynotch status`, which reports how many sessions are in each state.
+Rows and notices name a command alone, `swift build` say, since its arguments can hold tokens, and the notch is on screen when you share it. Only the glance shows a whole command. Nothing about a command reaches the [Recent list](/glance/#recent) or `dynotch status`, which reports how many sessions are in each state.
 
 ## Turning it off
 
-Turn off **Claude Code** in <Path to="Settings → Live Activities" />. The notch shows nothing, and any tool call that's waiting goes back to Claude Code's own prompt. The hooks stay and do nothing, until you take them out in **Terminal setup**.
+Turn off **Claude Code** in <Path to="Settings → Live Activities" />, or **Agents** in <Path to="Settings → Sections" />, which is the same switch. The notch shows nothing, and any tool call that's waiting goes back to Claude Code's own prompt. The hooks stay and do nothing, until you take them out in **Terminal setup**.
