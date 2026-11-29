@@ -9,7 +9,7 @@ struct ClipboardSettings: View {
         SettingsSection(title: "Clipboard",
                         footer: "Keeps the last 50 things you copy as text, in memory until Dynotch quits. Only what you pin is saved, on this Mac. Left out: files, images, anything an app marks as a password or as temporary, copies made in a password manager, and what arrives from another device through Universal Clipboard. Nothing leaves your Mac.") {
             SettingsCard {
-                SwitchRow(title: "Keep clipboard history", detail: "Find what you copied in the Tray, or type clip in the command field",
+                SwitchRow(title: "Keep clipboard history", detail: "Find what you copied in Clipboard, or type clip in the command field",
                           symbol: "doc.on.clipboard.fill", tint: .teal, isOn: $settings.clipboardHistory)
                 if settings.clipboardHistory, let problem = store.access.problem {
                     CardDivider()

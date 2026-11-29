@@ -66,7 +66,7 @@ struct NotesActions: View {
                     .font(.system(size: inBand ? 12 : 9.5))
                     .foregroundStyle(theme.alert)
                     .padding(.trailing, 2)
-                    .help("Couldn't save. Check the notes folder in Settings → Nook & Widgets.")
+                    .help("Couldn't save. Check the notes folder in Settings → Sections.")
                     .accessibilityLabel("Couldn't save")
             }
             if inBand {
