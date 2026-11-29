@@ -159,7 +159,7 @@ final class NotchWindowController {
             inside ? pointerEntered() : pointerExited()
         } else if !inside, viewModel.isOpen || viewModel.isGlancing, !awaitingPointer, closeTask == nil, !isHeldOpen {
             // Whatever held the notch open (a drag, a menu) has ended while the pointer was away.
-            scheduleClose()
+            scheduleClose(after: closeDelay)
         }
     }
 
@@ -406,7 +406,13 @@ final class NotchWindowController {
     private func pointerExited() {
         hoverTask?.cancel()
         viewModel.setHovering(false)
-        if viewModel.isOpen || (viewModel.isGlancing && !awaitingPointer) { scheduleClose() }
+        if viewModel.isOpen || (viewModel.isGlancing && !awaitingPointer) { scheduleClose(after: closeDelay) }
+    }
+
+    /// How long the pointer can be off the notch before it closes. The recent list was asked for, and
+    /// a pointer reaching for a row's button can slip past its edge, so it gets longer to come back.
+    private var closeDelay: TimeInterval {
+        viewModel.isGlancing && viewModel.isShowingRecent ? 0.6 : 0.15
     }
 
     private func scheduleClose(after delay: TimeInterval = 0.15) {

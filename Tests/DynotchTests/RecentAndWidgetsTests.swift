@@ -3,10 +3,9 @@ import Foundation
 import Testing
 @testable import Dynotch
 
-/// Live's Recent button turns the open notch to the recent list in the glance. The glance is much
-/// narrower than the open notch, so the pointer that pressed Recent ends up outside it. It has to
-/// wait for the pointer to come to it, as it does for a tool call, rather than closing on the next
-/// mouse move.
+/// Live's Recent button turns the open notch to the recent list in the glance. The list keeps the open
+/// notch's width so the pointer that pressed Recent stays on it, and it waits for the pointer all the
+/// same, as it does for a tool call, rather than closing on the next mouse move.
 @MainActor
 @Suite(.serialized)
 struct RecentFromLiveTests {
@@ -46,6 +45,16 @@ struct RecentFromLiveTests {
         viewModel.showRecent()
         viewModel.close()
         #expect(!viewModel.glanceWaitsForPointer)
+    }
+
+    /// Recent sits at the end of Live's header, well out to the side of an ordinary glance. The list
+    /// keeps the open notch's width, so it lands under the pointer that pressed it.
+    @Test func theListIsAsWideAsTheOpenNotch() {
+        let viewModel = openOnLive()
+        defer { viewModel.stage(phase: .closed, activity: .idle) }
+        let open = viewModel.metrics.width
+        viewModel.showRecent()
+        #expect(viewModel.metrics.width == open)
     }
 
     @Test func anOrdinaryGlanceDoesntWait() {
