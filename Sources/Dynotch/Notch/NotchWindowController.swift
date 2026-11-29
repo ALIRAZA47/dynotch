@@ -26,9 +26,6 @@ final class NotchWindowController {
     /// Up and down or sideways, settled once the fingers have moved a little.
     private var swipeAxis: Axis?
     private var hasSkipped = false
-    /// Over the Nook's stack, whether this swipe turns it rather than scrolling the card under the
-    /// pointer. Settled as the swipe starts, so a list that reaches its end mid-swipe doesn't turn it too.
-    private var swipeTurnsStack: Bool?
     private var lastScroll = Date.distantPast
     private var cancellables = Set<AnyCancellable>()
 
@@ -235,10 +232,7 @@ final class NotchWindowController {
             resetSwipe()
             return
         }
-        // Turning the Nook's stack is scrolling its content, so it works with the notch's swipes off too.
-        let overStack = viewModel.isOpen && !viewModel.isCommandMode && StackSwipeAreaView.covers(point, in: panel)
-        let gestures = AppSettings.shared.swipeGestures
-        guard gestures || overStack else { return }
+        guard AppSettings.shared.swipeGestures else { return }
         guard isOnNotch(point) else {
             resetSwipe()
             return
@@ -262,16 +256,7 @@ final class NotchWindowController {
 
         switch swipeAxis {
         case .vertical:
-            if overStack {
-                // Over the stack a swipe turns it the way its content would scroll: toward the end
-                // for the next card. A card with more than it shows scrolls first.
-                let towardEnd = (inverted ? scrollTotal : -scrollTotal) < 0
-                if swipeTurnsStack == nil { swipeTurnsStack = !scrollsVertically(at: point, towardEnd: towardEnd) }
-                if swipeTurnsStack == true, !hasSkipped, abs(scrollTotal) > (event.hasPreciseScrollingDeltas ? 30 : 8) {
-                    hasSkipped = true
-                    viewModel.stackTurns.send(towardEnd)
-                }
-            } else if !gestures || (viewModel.isGlancing && verticalScroller(at: point) != nil) {
+            if viewModel.isGlancing, verticalScroller(at: point) != nil {
                 // Over a command with more than it shows, a swipe scrolls that.
                 break
             } else if !viewModel.isOpen, scrollTotal > 14 {
@@ -287,7 +272,7 @@ final class NotchWindowController {
                 dismiss()
             }
         case .horizontal:
-            guard gestures, !hasSkipped, abs(swipeAcross) > 40 else { break }
+            guard !hasSkipped, abs(swipeAcross) > 40 else { break }
             hasSkipped = true
             if viewModel.isOpen, !isOverHeader(point) {
                 // Over the open notch's content the swipe moves between tabs, unless what's under the
@@ -461,7 +446,6 @@ final class NotchWindowController {
         swipeAcross = 0
         swipeAxis = nil
         hasSkipped = false
-        swipeTurnsStack = nil
     }
 
     /// Two fingers sideways over the open notch: to the left for the next tab, to the right for the one before.
@@ -505,16 +489,6 @@ final class NotchWindowController {
             view = current.superview
         }
         return nil
-    }
-
-    /// Whether the list under `point` can still scroll toward its end, or toward its start.
-    private func scrollsVertically(at point: CGPoint, towardEnd: Bool) -> Bool {
-        guard let scrollView = verticalScroller(at: point), let document = scrollView.documentView else { return false }
-        let visible = scrollView.contentView.bounds
-        // A flipped document starts at the top, where y is 0.
-        let fromStart = document.isFlipped ? visible.minY : document.frame.height - visible.maxY
-        let toEnd = document.frame.height - visible.height - fromStart
-        return towardEnd ? toEnd > 0.5 : fromStart > 0.5
     }
 
     /// Two fingers sideways over the notch: to the left for the next track, to the right for the previous one.

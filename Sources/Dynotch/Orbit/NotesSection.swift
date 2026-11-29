@@ -169,7 +169,7 @@ private struct SaveFailedStrip: View {
             Image(systemName: "exclamationmark.triangle.fill")
                 .font(.system(size: 12))
                 .foregroundStyle(theme.alert)
-            Text("Couldn't save. Check the notes folder in Settings → Nook & Widgets.")
+            Text("Couldn't save. Check the notes folder in Settings → Sections.")
                 .font(NotchFont.subheadline)
                 .foregroundStyle(theme.primary)
                 .lineLimit(1)

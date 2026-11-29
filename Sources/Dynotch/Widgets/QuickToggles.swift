@@ -119,7 +119,7 @@ final class QuickToggles: ObservableObject {
     }
 }
 
-/// The quick toggles in a card of their own, for the stack beside the player.
+/// The quick toggles in a card of their own, for the Widgets section.
 struct QuickTogglesWidget: View {
     var body: some View {
         WidgetCard {

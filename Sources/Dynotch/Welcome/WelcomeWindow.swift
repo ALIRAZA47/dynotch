@@ -353,7 +353,7 @@ private struct NotchStep: View {
         InfoTile(symbol: "rectangle.and.hand.point.up.left.fill", title: "Swipe",
                  detail: "Two fingers down to open, up to close"),
         InfoTile(symbol: "rectangle.bottomhalf.inset.filled", title: "Sections",
-                 detail: "Buttons under the panel; each shows its live figure"),
+                 detail: "A button for each, showing its live figure"),
     ]
 
     private let activities: [(symbol: String, title: String, tint: Color)] = [
