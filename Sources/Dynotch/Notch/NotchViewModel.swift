@@ -303,8 +303,6 @@ final class NotchViewModel: ObservableObject {
     var onOpen: (() -> Void)?
     /// The open notch is turning to the glance, which is smaller, so the pointer may end up outside it.
     var onTurnToGlance: (() -> Void)?
-    /// A swipe over the Nook's stack of widgets: true for the next card, false for the one before.
-    let stackTurns = PassthroughSubject<Bool, Never>()
 
     private var cancellables = Set<AnyCancellable>()
 

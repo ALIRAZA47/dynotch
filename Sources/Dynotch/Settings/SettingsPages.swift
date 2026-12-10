@@ -1016,16 +1016,16 @@ struct NookSettings: View {
                     CardDivider()
                     SectionRow(tab: .notes, detail: "Notes in Markdown files", isOn: $settings.showNotesTab)
                     CardDivider()
-                    SectionRow(tab: .calendar, detail: "Today's events and reminders", isOn: $settings.showCalendarTab)
+                    SectionRow(tab: .calendar, detail: "Today's events", isOn: $settings.showCalendarTab)
                     CardDivider()
-                    SectionRow(tab: .home, detail: "A stack of the widgets you pick", isOn: $settings.showWidgetsTab)
+                    SectionRow(tab: .home, detail: "Two widgets you pick, side by side", isOn: $settings.showWidgetsTab)
                     if settings.showWidgetsTab {
                         VStack(alignment: .leading, spacing: 10) {
                             HStack(alignment: .top, spacing: 10) {
                                 WidgetSlotPicker(title: "First widget", selection: $settings.homeWidgetA)
                                 WidgetSlotPicker(title: "Second widget", selection: $settings.homeWidgetB)
                             }
-                            Text("They sit side by side in Widgets. Pick None for one of them to give the other the whole width.")
+                            Text("They sit side by side in Widgets. Pick Nothing for one of them to give the other the whole width.")
                                 .font(.system(size: 11.5))
                                 .foregroundStyle(Palette.secondaryText)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -1040,7 +1040,7 @@ struct NookSettings: View {
             SettingsSection(title: "Lyrics",
                             footer: "Lyrics come from LRCLIB, a free online service. With this on, the title, artist, album and length of each song you play go to lrclib.net a moment after it starts. Nothing is sent while this is off.") {
                 SettingsCard {
-                    SwitchRow(title: "Show synced lyrics", detail: "The line being sung, under the song's title",
+                    SwitchRow(title: "Show synced lyrics", detail: "The line being sung, under the controls",
                               symbol: "quote.bubble.fill", tint: .pink, isOn: $settings.showsLyrics)
                     if settings.showsLyrics {
                         CardDivider()
@@ -1053,7 +1053,7 @@ struct NookSettings: View {
             }
             SettingsSection(title: "Calendar") {
                 SettingsCard {
-                    SwitchRow(title: "Show all-day events", detail: "List them in the Calendar widget",
+                    SwitchRow(title: "Show all-day events", detail: "Events with no start time, like holidays",
                               symbol: "sun.max.fill", tint: .orange, isOn: $settings.showAllDayEvents)
                 }
                 .onChange(of: settings.showAllDayEvents) { CalendarService.shared.reload() }
